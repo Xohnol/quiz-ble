@@ -1,0 +1,1385 @@
+[
+  {
+    "id": 1,
+    "tipo": "singola",
+    "domanda": "Si consideri un nodo di commutazione a pacchetto e due alternative di modo di trasferimento: con connessione e senza. Si vuole esaminare la capacità del nodo in termini di portata, definita come la quantità di informazione di utente trasferita durante la fase di “trasferimento dei dati”, comune alle due alternative. A parità di altre condizioni e qualora la portata sia limitata dalla capacità di processamento del nodo, quale delle seguenti affermazioni è vera?",
+    "opzioni": [
+      "a) la portata non dipende dalla modalità di trasferimento in quanto funzione solo delle capacità trasmissive delle linee uscenti del nodo.",
+      "b) nel caso di modalità senza connessione la portata è minore in quanto la funzione decisionale della funzione di instradamento deve essere svolta per ogni pacchetto in transito.",
+      "c) nel caso di modalità con connessione la portata è minore a causa della necessità di svolgere le funzioni relative alle fasi di instaurazione e di abbattimento."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Con una connessione il percorso si sceglie all'instaurazione; senza connessione la decisione di instradamento grava su ogni pacchetto."
+  },
+  {
+    "id": 2,
+    "tipo": "singola",
+    "domanda": "Il valore medio del tempo di attesa in un sistema di servizio con fila d’attesa finita rimane limitato al tendere del coefficiente di utilizzazione del servente ad 1.",
+    "opzioni": [
+      "a) vero.",
+      "b) falso."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Con una fila finita il numero di utenti in attesa è limitato, quindi anche l'attesa resta limitata."
+  },
+  {
+    "id": 3,
+    "tipo": "singola",
+    "domanda": "Con riferimento ad un’architettura di comunicazione di tipo stratificato, si consideri lo strato N+1; a questo strato, la multiplazione di (N+1)-connessioni su una (N)-connessione richiede:",
+    "opzioni": [
+      "a) nessuna specifica informazione nella (N+1)-PCI, rispetto al caso senza multiplazione",
+      "b) un campo che identifichi, nella (N+1)-PCI, la (N+1)-connessione di appartenenza",
+      "c) un campo che identifichi, nella (N)-PCI, la (N+1)-connessione di appartenenza"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "La PCI dello strato inferiore deve identificare quale connessione superiore trasporta ciascuna unità."
+  },
+  {
+    "id": 4,
+    "tipo": "singola",
+    "domanda": "Si consideri un (N+1)-utente che voglia impiegare il servizio di trasferimento del sottostante (N)-strato del tipo senza connessione. L’informazione di controllo richiesta per recapitare a destinazione una unità informativa:",
+    "opzioni": [
+      "a) non è presente trattandosi di servizio di trasferimento senza connessione;",
+      "b) è presentata, al fornitore dell’ (N)-servizio, in una unica istanza insieme all’informazione da trasferire;",
+      "c) viene aggiunta esclusivamente dal fornitore dell’ (N)-servizio."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Nel servizio senza connessione le informazioni per recapitare l'unità sono fornite insieme ai dati."
+  },
+  {
+    "id": 5,
+    "tipo": "singola",
+    "domanda": "Con riferimento ad un servizio di strato N, una (N)-funzione svolta da una (N)-entità:",
+    "opzioni": [
+      "a) è visibile all’(N)-interfaccia tra l’(N+1)-strato e l’(N)-strato se rientra tra le funzionalità che caratterizzano l’(N)-servizio.",
+      "b) è sempre visibile all’(N-1)-interfaccia tra l’(N)-strato e l’(N-1)-strato;",
+      "c) è sempre visibile all’(N)-interfaccia tra l’(N+1)-strato e l’(N)-strato;"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Solo le funzioni che definiscono il servizio sono esposte all'interfaccia verso lo strato superiore."
+  },
+  {
+    "id": 6,
+    "tipo": "singola",
+    "domanda": "Un servizio di telecomunicazione che ha esigenze di trasparenza temporale",
+    "opzioni": [
+      "a) può essere supportato da una rete a commutazione di pacchetto purché si adotti una strategia di assegnazione delle risorse a pre-assegnazione individuale",
+      "b) può essere supportato da una rete a commutazione di pacchetto purché si tolleri un ritardo aggiuntivo che nel caso peggiore è pari al massimo ritardo subito nell’attraversare la rete stessa",
+      "c) non può essere sempre supportato da una rete a commutazione di circuito"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "La pre-assegnazione individuale dedica risorse e riduce la variabilità introdotta dalle contese durante il trasferimento."
+  },
+  {
+    "id": 7,
+    "tipo": "singola",
+    "domanda": "Nel caso in cui si adotti uno schema di multiplazione con pre-assegnazione delle risorse di tipo collettivo:",
+    "opzioni": [
+      "a) si evitano le contese di utilizzazione ma non quelle di pre-assegnazione;",
+      "b) non si evitano né le contese di pre-assegnazione né quelle di utilizzazione.",
+      "c) si evitano sia le contese di pre-assegnazione che quelle di utilizzazione;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Nel pool collettivo possono competere sia le richieste di accesso sia le attività che condividono le risorse disponibili."
+  },
+  {
+    "id": 8,
+    "tipo": "singola",
+    "domanda": "Un modo di trasferimento si dice temporalmente trasparente se",
+    "opzioni": [
+      "a) i ritardi di trasferimento sono sempre costanti per ogni coppia sorgente-destinazione ed in ogni situazione",
+      "b) i ritardi introdotti dai sistemi di rete sono costanti nell’ambito della stessa comunicazione tra una data coppia di utenti, anche se possono essere diversi per comunicazioni diverse e per diverse coppie di utenti",
+      "c) è possibile equalizzare i ritardi di trasferimento alla destinazione tramite opportune procedure, a valle delle operazioni svolte dal modo di trasferimento in questione, e quindi soddisfare le esigenze di servizi con requisiti di tempo reale"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La trasparenza temporale richiede ritardi costanti durante una comunicazione, non ritardi uguali per ogni coppia di utenti."
+  },
+  {
+    "id": 9,
+    "tipo": "singola",
+    "domanda": "Si prenda in considerazione un'unità di dati di strato 3 (strato di rete) di una architettura protocollare. Quale tra le seguenti è una tipica informazione di controllo protocollare (PCI) che viene inserita nella PDU di strato?",
+    "opzioni": [
+      "a) bit di indirizzo della PDU;",
+      "b) bit necessari per l’allineamento di trama;",
+      "c) bit per la correzione degli errori della PDU."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Gli indirizzi sono informazione tipica della PCI di rete; delimitazione e controllo d'errore appartengono ad altre funzioni."
+  },
+  {
+    "id": 10,
+    "tipo": "singola",
+    "domanda": "In un’architettura stratificata, un generico protocollo di strato è definito per consentire ad un sottosistema appartenente ad un sistema tra quelli interconnessi nell'architettura di comunicazione di comunicare con:",
+    "opzioni": [
+      "a) solo con il sottosistema di rango minimo nell'ambito dello stesso sistema.",
+      "b) i sottosistemi di uguale rango appartenenti agli altri sistemi interconnessi;",
+      "c) i sottosistemi di rango immediatamente inferiore e immediatamente superiore dello stesso sistema;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Un protocollo definisce la comunicazione logica tra entità di pari livello in sistemi distinti."
+  },
+  {
+    "id": 11,
+    "tipo": "singola",
+    "domanda": "Le funzioni essenziali di uno strato di collegamento consistono in:",
+    "opzioni": [
+      "a) delimitazione delle unità informative, instradamento delle unità informative, instaurazione e abbattimento delle connessioni di strato;",
+      "b) delimitazione delle unità informative, controllo di errore, equalizzazione della qualità di servizio.",
+      "c) delimitazione delle unità informative, controllo di errore, instaurazione e abbattimento delle connessioni di strato;"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Il livello di collegamento delimita unità, controlla errori e gestisce i propri collegamenti; l'instradamento è tipico del livello di rete."
+  },
+  {
+    "id": 12,
+    "tipo": "singola",
+    "domanda": "Con riferimento ad un’architettura di comunicazione di tipo stratificato la suddivisione di una (N+1)-connessione su diverse (N)-connessioni richiede:",
+    "opzioni": [
+      "a) un campo che identifichi, nella (N+1)-PCI, la (N+1)-connessione di appartenenza ma non è necessario un campo che consenta la numerazione delle (N+1)-PDU",
+      "b) nessuna specifica informazione nella (N+1)-PCI, rispetto al caso senza suddivisione",
+      "c) un campo che identifichi, nella (N+1)-PCI, la (N+1)-connessione di appartenenza e un ulteriore campo che consenta la numerazione delle (N+1)-PDU"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "La suddivisione richiede un identificatore di connessione e numeri di sequenza per ricomporre le unità."
+  },
+  {
+    "id": 13,
+    "tipo": "singola",
+    "domanda": "Con riferimento ad una architettura stratificata di un modo a pacchetto, si può affermare che una (N)- PDU:",
+    "opzioni": [
+      "a) può ridursi alla sola (N)-SDU;",
+      "b) comprende sempre una (N)-SDU non vuota;",
+      "c) può ridursi alla sola (N)-PCI."
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Una PDU può contenere solo informazioni di controllo, ad esempio segnalazione senza dati utente."
+  },
+  {
+    "id": 14,
+    "tipo": "singola",
+    "domanda": "Durante l’utilizzo di un servizio di rete con connessione permanente si ha scambio di informazione di segnalazione tra apparecchiature terminali e di rete coinvolte.",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Una connessione permanente è configurata in anticipo e non richiede segnalazione per ogni singola comunicazione."
+  },
+  {
+    "id": 15,
+    "tipo": "singola",
+    "domanda": "Una strategia di assegnazione delle risorse a domanda",
+    "opzioni": [
+      "a) migliora le prestazioni percepite dagli utenti durante la fase di trasferimento rispetto ad una strategia a pre- assegnazione individuale",
+      "b) migliora le prestazioni percepite dagli utenti durante la fase di trasferimento rispetto ad una strategia a pre- assegnazione collettiva",
+      "c) è indicata per ottenere una elevata flessibilità di accesso"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "L'assegnazione a domanda offre flessibilità perché le risorse vengono richieste quando servono."
+  },
+  {
+    "id": 16,
+    "tipo": "singola",
+    "domanda": "Da un punto di vista di efficienza di uso delle risorse, quali sono dei limiti di una topologia a stella, per una rete telefonica che copra il territorio nazionale, se paragonata ad una topologia gerarchica?",
+    "opzioni": [
+      "a) chiamate locali, ovvero chiamate in cui origine e destinazione sono vicine tra loro, occupano inutilmente una quantità rilevante di risorse",
+      "b) in caso di guasto del centro stella l’intera rete cessa di funzionare",
+      "c) il collegamento che unisce un generico utente al centro stella è di lunghezza rilevante; ciò ha conseguenze negative per qualunque coppia di utenti che voglia comunicare"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "In una stella anche le comunicazioni locali attraversano il nodo centrale, consumando risorse aggiuntive."
+  },
+  {
+    "id": 17,
+    "tipo": "singola",
+    "domanda": "Un protocollo è definito tra",
+    "opzioni": [
+      "a) due entità di diversi strati dello stesso sistema",
+      "b) due entità dello stesso strato dello stesso sistema",
+      "c) due entità dello stesso strato di sistemi diversi"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Il protocollo è definito tra entità di pari strato appartenenti a sistemi diversi."
+  },
+  {
+    "id": 18,
+    "tipo": "singola",
+    "domanda": "In un’architettura di comunicazione, le entità alla pari di un dato strato N appartenenti a sistemi diversi:",
+    "opzioni": [
+      "a) comunicano virtualmente tra loro, attraverso la mediazione delle entità di strato inferiore",
+      "b) non hanno esigenze di comunicazione reciproca",
+      "c) comunicano direttamente tra loro"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Le entità pari comunicano logicamente tra loro, mentre i dati attraversano i livelli inferiori."
+  },
+  {
+    "id": 19,
+    "tipo": "singola",
+    "domanda": "Si consideri un elemento di interconnessione tra due reti A e B, le quali abbiano differenti protocolli di strato 1 e 2. A livello di architettura protocollare l’elemento di interconnessione:",
+    "opzioni": [
+      "a) deve necessariamente avere i protocolli di tutti gli strati di A e di B;",
+      "b) basta che abbia almeno uno dei protocolli di strato.",
+      "c) deve necessariamente avere solo i protocolli di strato 1A - 2A e 1B - 2B;"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "L'interconnessione gestisce sui rispettivi lati i protocolli diversi dei livelli fisico e di collegamento, senza replicare per forza l'intera pila."
+  },
+  {
+    "id": 20,
+    "tipo": "singola",
+    "domanda": "In un generico sistema di servizio caratterizzato da fila d’attesa infinita sussiste sempre il principio di conservazione delle correnti di traffico tra ingresso e uscita. In altri termini la frequenza media degli utenti che entrano nel sistema è sempre uguale a quella degli utenti che escono dal sistema.",
+    "opzioni": [
+      "a) vero.",
+      "b) falso."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La conservazione delle correnti vale in condizioni di regime e stabilità, non in ogni situazione di una coda infinita."
+  },
+  {
+    "id": 21,
+    "tipo": "singola",
+    "domanda": "Contese di utilizzazione:",
+    "opzioni": [
+      "a) possono aver luogo esclusivamente nel caso di una assegnazione a domanda",
+      "b) possono aver luogo con una strategia di pre-assegnazione individuale",
+      "c) possono aver luogo con una strategia di assegnazione a domanda o con una strategia di pre- assegnazione collettiva"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "La contesa d'uso è possibile con assegnazione a domanda o condivisione collettiva, ma non con una risorsa individuale dedicata."
+  },
+  {
+    "id": 22,
+    "tipo": "singola",
+    "domanda": "Si consideri una architettura protocollare di tipo stratificato. Dire che un (N)-servizio è con connessione implica necessariamente affermare che gli N-1 strati inferiori offrono anch'essi un servizio con connessione.",
+    "opzioni": [
+      "a) vero.",
+      "b) falso."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Il servizio offerto a uno strato può essere connesso o senza connessione indipendentemente da quelli sottostanti."
+  },
+  {
+    "id": 23,
+    "tipo": "singola",
+    "domanda": "In un servizio di rete che adotta uno schema di pre-assegnazione collettiva, si possono presentare contese di utilizzazione quando:",
+    "opzioni": [
+      "a) più sorgenti di informazione richiedono contemporaneamente l’accesso a differenti canali logici supportati dallo stesso canale di multiplazione;",
+      "b) più sorgenti di informazione richiedono contemporaneamente l’assegnazione di un canale logico."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "La contesa si presenta quando più sorgenti chiedono contemporaneamente accesso alle risorse del canale condiviso."
+  },
+  {
+    "id": 24,
+    "tipo": "singola",
+    "domanda": "Una rete con architettura protocollare in cui tutti gli strati operano in modalità senza connessione",
+    "opzioni": [
+      "a) è più difficile da connettere con altre reti poiché i sistemi di interconnessione tra la rete in questione e altre reti devono tenere memoria delle comunicazioni che li attraversano, in quanto la mancanza di una connessione non consente di stabilire come trattare i pacchetti in assenza di informazioni aggiuntive a quelle trasportate nei pacchetti",
+      "b) è caratterizzata da sistemi terminali che operano secondo modalità “stateless” mentre quelli interni operano in modalità “stateful”",
+      "c) non può garantire all’utenza pre-determinate prestazioni"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Senza stato per connessione non si associano al singolo flusso le garanzie ottenute con ammissione e risorse dedicate."
+  },
+  {
+    "id": 25,
+    "tipo": "singola",
+    "domanda": "Una strategia di assegnazione delle risorse a pre-assegnazione collettiva",
+    "opzioni": [
+      "a) migliora le prestazioni percepite dagli utenti durante la fase di trasferimento rispetto ad una strategia a pre- assegnazione individuale",
+      "b) limita il numero massimo di chiamate che possono fare uso delle risorse trasmissive",
+      "c) migliora la probabilità di poter accedere alla risorse trasmissive rispetto ad una strategia a domanda"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "La riserva collettiva aumenta la probabilità di trovare risorse disponibili rispetto alla richiesta senza pre-assegnazione."
+  },
+  {
+    "id": 26,
+    "tipo": "singola",
+    "domanda": "In un modo di trasferimento senza connessione",
+    "opzioni": [
+      "a) non può avvenire che una sequenza di unità informative sia recapitata a destinazione in un ordine diverso da quello di consegna all'origine",
+      "b) l'informazione di controllo che e' richiesta e necessaria per recapitare a destinazione una unità informativa contenente dati di utente può essere trasferita anche in modo indipendente ed in tempi diversi rispetto alla unità informativa stessa.",
+      "c) le due entità coinvolte nella comunicazione possono non essere contemporaneamente attive"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Le unità senza connessione sono indipendenti: possono essere riordinate e recapitate senza che i due estremi siano attivi insieme."
+  },
+  {
+    "id": 27,
+    "tipo": "singola",
+    "domanda": "In un sistema intermedio di un’architettura di comunicazione di tipo stratificato e con riferimento alla sua interfaccia d’ingresso, il flusso informativo attraversa i sottosistemi componenti:",
+    "opzioni": [
+      "a) in senso gerarchico decrescente",
+      "b) senza seguire un particolare ordine gerarchico",
+      "c) in senso gerarchico crescente"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "In ingresso i dati attraversano la pila dal livello più basso verso quelli superiori."
+  },
+  {
+    "id": 28,
+    "tipo": "singola",
+    "domanda": "La multiplazione di più di (N)-connessioni su una (N-1) -connessione:",
+    "opzioni": [
+      "a) è impiegata per poter meglio differenziare le prestazioni percepite dagli utenti delle (N)-connessioni.",
+      "b) è svolta per rendere più economica ed efficiente l’utilizzazione dell’(N-1)-servizio;",
+      "c) serve ad evitare di dare una identificazione a tutte le unità di dati delle (N)-connessioni, poiché a strato (N-1) esse sono trasportata da una sola (N-1) connessione;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La multiplazione riduce il costo e migliora l'efficienza d'uso del servizio dello strato inferiore."
+  },
+  {
+    "id": 29,
+    "tipo": "singola",
+    "domanda": "La pre-assegnazione individuale prevede che una risorsa venga assegnata ad una attività a seguito di una domanda che l'attività presenta all'inizio della sua evoluzione temporale e rimanga assegnata in modo indiviso all'attività per tutta la sua durata.",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La pre-assegnazione individuale assegna una risorsa all'attività per tutta la sua durata."
+  },
+  {
+    "id": 30,
+    "tipo": "singola",
+    "domanda": "Una pre-assegnazione collettiva delle risorse è utilizzata:",
+    "opzioni": [
+      "a) per migliorare il grado di accessibilità alle risorse durante la fase di trasferimento, rispetto ad una assegnazione a domanda",
+      "b) per evitare il verificarsi delle contese di utilizzazione",
+      "c) per aumentare l’efficienza di utilizzazione delle risorse rispetto all’assegnazione a domanda"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "La riserva collettiva anticipata facilita l'accesso al pool durante il trasferimento rispetto all'assegnazione a domanda."
+  },
+  {
+    "id": 31,
+    "tipo": "singola",
+    "domanda": "Con riferimento ad una architettura di comunicazione a strati, lo strato è:",
+    "opzioni": [
+      "a) l’unione di tutti i sottosistemi appartenenti allo stesso sistema tra quelli interconnessi;",
+      "b) l’unione di tutti i sottosistemi di ugual rango appartenenti ai sistemi interconnessi."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Uno strato raggruppa i sottosistemi di uguale rango presenti nei sistemi interconnessi."
+  },
+  {
+    "id": 32,
+    "tipo": "singola",
+    "domanda": "In un servizio di rete che adotta uno schema di pre-assegnazione individuale, si possono presentare contese di utilizzazione:",
+    "opzioni": [
+      "a) quando le risorse assegnate all’utenza non sono sufficienti ad assorbire picchi di traffico.",
+      "b) mai, purché i nodi di rete siano opportunamente sincronizzati o sia presente una memoria che assorba possibili sfasamenti all’interno di una trama;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Una risorsa individuale non è contesa se la sincronizzazione è corretta o gli sfasamenti sono assorbiti."
+  },
+  {
+    "id": 33,
+    "tipo": "singola",
+    "domanda": "La funzionalità di instradamento in una rete a pacchetto",
+    "opzioni": [
+      "a) impegna le risorse di elaborazione dei nodi durante la fase di trasferimento in misura inferiore in un modo senza connessione, rispetto ad un modo con connessione",
+      "b) dipende dal piano di indirizzamento scelto",
+      "c) è più semplice in presenza di un indirizzamento non gerarchico, rispetto ad un indirizzamento gerarchico"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "L'instradamento dei pacchetti dipende dal piano di indirizzamento adottato."
+  },
+  {
+    "id": 34,
+    "tipo": "singola",
+    "domanda": "In una architettura a strati in cui tutti gli strati operano in modalità con connessione, l’instaurazione di una connessione a strato N",
+    "opzioni": [
+      "a) richiede un accordo solo tra le entità di origine e di destinazione",
+      "b) richiede la preventiva instaurazione di una connessione in tutti gli strati inferiori a N",
+      "c) non richiede necessariamente una pre-assegnazione di risorse ma può operare anche con assegnazione a domanda"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Una connessione di strato non impone una strategia di allocazione: le risorse possono essere assegnate a domanda."
+  },
+  {
+    "id": 35,
+    "tipo": "singola",
+    "domanda": "Un controllo di flusso",
+    "opzioni": [
+      "a) può essere implementato sia a strato 2 sia a strato 4 ed avere diverse finalità in ognuno dei due strati",
+      "b) può essere implementato solo a strato 2 o a strato 4 ma non in tutti e due, altrimenti le funzioni di contro-reazione di uno avrebbero conseguenze negative su quelle dell’altro",
+      "c) può essere implementato in tutti e due gli strati, ma questa duplicazione non porta nessun vantaggio"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Il controllo di flusso può operare a livelli diversi per regolare collegamenti e comunicazione end-to-end."
+  },
+  {
+    "id": 36,
+    "tipo": "singola",
+    "domanda": "Nell’ambito di un servizio di strato di rete con connessione, durante la fase di trasferimento dei dati:",
+    "opzioni": [
+      "a) si deve effettuare l’indirizzamento necessariamente con gli indirizzi espliciti (con significatività globale) di origine e di destinazione",
+      "b) non e’ necessario effettuare l’indirizzamento",
+      "c) si può effettuare l’indirizzamento con identificatori di connessione e non necessariamente con gli indirizzi espliciti (con significatività globale) di origine e di destinazione"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Dopo l'instaurazione si può identificare la connessione con un'etichetta locale, senza ripetere gli indirizzi globali."
+  },
+  {
+    "id": 37,
+    "tipo": "singola",
+    "domanda": "In un servizio di trasferimento senza connessione, la funzione di instradamento effettuata dai nodi garantisce il mantenimento della sequenzialità delle unità informative trasferite da estremo ad estremo.",
+    "opzioni": [
+      "a) vero.",
+      "b) falso."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Il servizio senza connessione non assicura che le unità arrivino nell'ordine in cui sono state inviate."
+  },
+  {
+    "id": 38,
+    "tipo": "singola",
+    "domanda": "Con riferimento ad un’architettura di comunicazione di tipo stratificato, il servizio offerto da uno strato N alle entità dello strato N+1:",
+    "opzioni": [
+      "a) corrisponde alle prestazioni del protocollo di strato N.",
+      "b) coincide con l’insieme delle funzioni svolte dallo strato N.",
+      "c) è definito dalle funzioni dello strato N visibili all’interfaccia con lo strato N+1, ed invocabili mediante primitive."
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Il servizio è definito dalle funzioni visibili all'interfaccia e utilizzabili tramite primitive."
+  },
+  {
+    "id": 39,
+    "tipo": "singola",
+    "domanda": "La pre-assegnazione individuale delle risorse assegna:",
+    "opzioni": [
+      "a) la risorsa in modo fisico determinando una diminuzione del grado di accessibilità alla risorsa",
+      "b) una risorsa in modo fisico e può determinare una diminuzione dell’efficienza nell’utilizzo della risorsa rispetto ad altre strategie di assegnazione",
+      "c) una risorsa in modo virtuale determinando un aumento del grado di accessibilità alla risorsa"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Una risorsa fisicamente dedicata può restare inutilizzata quando l'attività non la sfrutta, riducendo l'efficienza."
+  },
+  {
+    "id": 40,
+    "tipo": "singola",
+    "domanda": "Nella definizione di un modello per la valutazione della congestione di un nodo a commutazione di pacchetto, la descrizione della domanda di servizio riguarda:",
+    "opzioni": [
+      "a) sia i tempi di interarrivo dei pacchetti al nodo che il tempo necessario ad emettere i pacchetti sulle linee di uscita dal nodo.",
+      "b) solo i tempi di interarrivo dei pacchetti al nodo;",
+      "c) solo i tempi necessari ad emettere i pacchetti sulle linee di uscita dal nodo;"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "La domanda del sistema di coda comprende sia gli arrivi dei pacchetti sia i rispettivi tempi di servizio."
+  },
+  {
+    "id": 41,
+    "tipo": "singola",
+    "domanda": "Quale tra queste tre componenti di ritardo di attraversamento di un commutatore a pacchetto, datagramma, è quella tipicamente maggiormente variabile:",
+    "opzioni": [
+      "a) quella dovuta alla elaborazione dell’intestazione dei pacchetti;",
+      "b) quella dovuta alla memorizzazione dei pacchetti prima del loro rilancio su una linea di uscita;",
+      "c) quella dovuta ai tempi di accesso alla tabella che contiene le indicazioni su come instradare i pacchetti."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La permanenza in coda dipende dal carico istantaneo e varia più delle componenti di elaborazione e lookup."
+  },
+  {
+    "id": 42,
+    "tipo": "singola",
+    "domanda": "In una architettura di comunicazione di tipo stratificato le informazioni di controllo trasferite tra entità alla pari dello strato N sono quelle scambiate attraverso le (N)-PCI.",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La PCI contiene le informazioni di protocollo scambiate logicamente tra entità di pari strato."
+  },
+  {
+    "id": 43,
+    "tipo": "singola",
+    "domanda": "Nell’ambito di un modello a strati, la funzionalità di indirizzamento in senso OSI",
+    "opzioni": [
+      "a) può essere presente in ogni strato",
+      "b) si applica solo a strato di rete, poiché la funzione di instradamento che sull’indirizzamento si basa è tipica di questo strato",
+      "c) può essere presente non solo a strato 3 ma anche a strato 4, anche se a quest’ultimo strato non è strettamente necessaria e viene semmai introdotta per colmare eventuali deficienze degli strati inferiori."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "L'indirizzamento può essere presente a più livelli, per identificare nodi, processi o altri destinatari."
+  },
+  {
+    "id": 44,
+    "tipo": "singola",
+    "domanda": "Uno schema di multiplazione può evitare di identificare in modo esplicito le unità informative (cioè di attribuire ad ognuna una specifica etichetta che ne consenta, ad esempio, l’instradamento)",
+    "opzioni": [
+      "a) se adotta una multiplazione con asse dei tempi suddiviso e con organizzazione in trama, anche se ogni unità informativa non è delineata da opportuni campi posti rispettivamente all’inizio e alla fine dell’unità informativa stessa",
+      "b) se adotta una multiplazione con asse dei tempi suddiviso anche se senza organizzazione in trama",
+      "c) se adotta una multiplazione con asse dei tempi indiviso e se è previsto un meccanismo che individui senza ambiguità l’inizio e la fine di ogni unità informativa"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Nei frame TDM la posizione dello slot identifica implicitamente l'unità, senza un'etichetta esplicita per ogni dato."
+  },
+  {
+    "id": 45,
+    "tipo": "singola",
+    "domanda": "Con riferimento ad un’operazione di multiplazione dinamica, a parità di altre condizioni, la trasparenza temporale peggiora se:",
+    "opzioni": [
+      "a) le contese di utilizzazione sono risolte a ritardo",
+      "b) il traffico offerto diminuisce",
+      "c) le contese di utilizzazione sono risolte a perdita"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Risolvere le contese introducendo attesa aggiunge ritardo variabile e peggiora la trasparenza temporale."
+  },
+  {
+    "id": 46,
+    "tipo": "singola",
+    "domanda": "In una architettura protocollare lo strato (N-1) offre un servizio con connessione. Ciò implica che:",
+    "opzioni": [
+      "a) lo strato (N) deve offrire un servizio con connessione;",
+      "b) lo strato (N) può offrire un servizio con connessione solo se lo strato (N+1) è a sua volta con connessione.",
+      "c) lo strato (N) può offrire un servizio con o senza connessione;"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Il tipo di servizio dello strato N non è imposto dal fatto che N-1 sia connesso."
+  },
+  {
+    "id": 47,
+    "tipo": "singola",
+    "domanda": "Il grado di trasparenza temporale di una rete di telecomunicazioni dipende in primo luogo:",
+    "opzioni": [
+      "a) dalla durata delle comunicazioni degli utenti.",
+      "b) dalle componenti di ritardo di immagazzinamento introdotte dal modo di trasferimento scelto.",
+      "c) dall’entità dei ritardi di trasferimento tra i nodi della rete."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La trasparenza temporale risente soprattutto delle componenti variabili di ritardo introdotte dal modo di trasferimento."
+  },
+  {
+    "id": 48,
+    "tipo": "singola",
+    "domanda": "Le strategie di assegnazione a domanda e di pre-assegnazione collettiva:",
+    "opzioni": [
+      "a) assegnano entrambe una risorsa fisica a domanda e per il tempo strettamente necessario per l'utilizzazione; tuttavia nella pre-assegnazione collettiva si effettua un controllo preventivo per l’accesso alla risorsa",
+      "b) differiscono nel fatto che la prima strategia assegna ad ogni attività una risorsa virtuale, mentre la seconda assegna la risorsa fisica vera e propria, pur se per un tempo limitato"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Entrambe assegnano la risorsa fisica quando serve; la pre-assegnazione collettiva controlla prima l'accesso a un pool riservato."
+  },
+  {
+    "id": 49,
+    "tipo": "singola",
+    "domanda": "In un servizio di trasferimento orientato alla connessione la funzione di attraversamento viene svolta per ogni unità informativa che perviene ad un nodo interessato alla connessione.",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Su una connessione instaurata il nodo inoltra ogni unità seguendo il percorso deciso per la connessione."
+  },
+  {
+    "id": 50,
+    "tipo": "singola",
+    "domanda": "In una rete operante in accordo ad un modo di trasferimento a circuito, il ritardo di trasferimento attraverso detta rete (dal nodo di origine a quello di destinazione) aumenta:",
+    "opzioni": [
+      "a) all'aumentare del traffico effettivo che ogni connessione trasporta.",
+      "b) all'aumentare del numero di nodi attraversati;",
+      "c) all'aumentare delle richieste di connessione offerte;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Ogni nodo attraversato aggiunge ritardo di trasferimento, quindi più nodi aumentano il ritardo complessivo."
+  },
+  {
+    "id": 51,
+    "tipo": "singola",
+    "domanda": "Nell’ambito di un servizio di (N)-strato con connessione, una volta completata la fase di instaurazione:",
+    "opzioni": [
+      "a) le informazioni di utente devono essere accompagnate da un indirizzamento completo relativo agli (N- 1)-SAP.",
+      "b) le informazioni di utente devono essere accompagnate da un indirizzamento completo delle parti coinvolte;",
+      "c) le informazioni di utente possono essere accompagnate da informazioni di protocollo in misura ridotta rispetto a un indirizzamento completo delle parti coinvolte;"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Completata l'instaurazione, si può usare informazione di protocollo ridotta rispetto all'indirizzamento completo."
+  },
+  {
+    "id": 52,
+    "tipo": "singola",
+    "domanda": "Una multiplazione statica opera su un canale suddiviso in Intervalli Temporali (IT) e organizzato in trame. La trama ha la durata di 50 ?s. Ciascun IT contiene 20 bit. Se si opera una sotto-multiplazione con l’assegnazione di 1 IT a cadenza di multitrama, qual’è il numero di trame-base di cui è composta la multitrama necessaria per servire una sorgente continua che emette al ritmo binario di 100 kbit/s?",
+    "opzioni": [
+      "a) 5",
+      "b) 3",
+      "c) 4"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Ogni IT trasporta 20 bit ogni 50 microsecondi, cioe' 400 kbit/s; un IT ogni quattro trame fornisce 100 kbit/s."
+  },
+  {
+    "id": 53,
+    "tipo": "singola",
+    "domanda": "Un commutatore a connessione diretta, tipico di un modo a circuito",
+    "opzioni": [
+      "a) può memorizzare le informazioni di utente ma deve poi rilanciarle dopo un intervallo di tempo che deve essere costante per una data coppia di utenti e per una data connessione",
+      "b) non memorizza le informazioni di utente",
+      "c) può memorizzare le informazioni di utente ma deve poi rilanciarle entro un prefissato tempo limite, trascorso il quale, se il canale di uscita non si rende disponibile, dovrà scartarle."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Un commutatore diretto a circuito inoltra il flusso senza memorizzare i dati dell'utente."
+  },
+  {
+    "id": 54,
+    "tipo": "singola",
+    "domanda": "Da un punto di vista prestazionale, un modo di trasferimento a pacchetto è maggiormente indicato",
+    "opzioni": [
+      "a) in qualsiasi circostanza, indipendentemente dal tipo di traffico offerto dalle sorgenti.",
+      "b) soprattutto quando le sorgenti di traffico sono prevalentemente intermittenti.",
+      "c) soprattutto quando le sorgenti di traffico sono prevalentemente continue."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La multiplazione statistica dei pacchetti è particolarmente utile con sorgenti che trasmettono in modo intermittente."
+  },
+  {
+    "id": 55,
+    "tipo": "singola",
+    "domanda": "Contese di utilizzazione:",
+    "opzioni": [
+      "a) possono aver luogo con una strategia di pre-assegnazione individuale",
+      "b) possono aver luogo esclusivamente nel caso di una assegnazione a domanda",
+      "c) possono aver luogo con una strategia di assegnazione a domanda o con una strategia di pre-assegnazione collettiva"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "La contesa d'uso può verificarsi con assegnazione a domanda o pool collettivo, ma non con risorse individuali dedicate."
+  },
+  {
+    "id": 56,
+    "tipo": "singola",
+    "domanda": "In un servizio di trasferimento orientato alla connessione la funzione decisionale di instradamento viene svolta per ogni unità informativa che perviene ad un nodo.",
+    "opzioni": [
+      "a) falso",
+      "b) vero"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Nel modo con connessione il percorso si sceglie all'instaurazione; durante il trasferimento le unità seguono la connessione."
+  },
+  {
+    "id": 57,
+    "tipo": "singola",
+    "domanda": "Nella commutazione a circuito le risorse di elaborazione in ogni nodo sono coinvolte:",
+    "opzioni": [
+      "a) in misura paragonabile sia nelle fasi di instaurazione/abbattimento della connessione sia in quella di trasferimento dell’informazione",
+      "b) in maniera largamente prevalente durante le fasi di instaurazione/abbattimento della connessione",
+      "c) in maniera largamente prevalente durante la fase di trasferimento dell’informazione"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Nel circuito la maggior parte dell'elaborazione di controllo serve a instaurare e abbattere le connessioni."
+  },
+  {
+    "id": 58,
+    "tipo": "singola",
+    "domanda": "Nel modello utilizzato per la valutazione della congestione nel trattamento di chiamata di un nodo a pacchetto con connessione, l’ingresso del relativo sistema di servizio descrive in termini probabilistici l’arrivo al nodo delle richieste di instaurazione di una connessione.",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Il modello di trattamento delle chiamate descrive gli arrivi delle richieste di instaurazione al nodo."
+  },
+  {
+    "id": 59,
+    "tipo": "singola",
+    "domanda": "Gli algoritmi di instradamento (ovvero l’operazione di scelta della strada)) di un nodo operante a pacchetto in modalità con connessione:",
+    "opzioni": [
+      "a) sono coinvolti solo nella fase di trasferimento dell'informazione.",
+      "b) sono coinvolti solo nelle fasi di instaurazione/abbattimento della connessione, purché la connessione non sia modificata prima di essere abbattuta;",
+      "c) sono coinvolti sia nella fase di instaurazione/abbattimento della connessione sia in quella di trasferimento dell'informazione;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Se il percorso non cambia, l'algoritmo di scelta della rotta interviene in instaurazione, non per ogni unità trasferita."
+  },
+  {
+    "id": 60,
+    "tipo": "singola",
+    "domanda": "Affermare che l’intensità media di traffico smaltito da un gruppo di giunzioni telefoniche cui sia offerto un traffico poissoniano è di 40 Erlang sottintende che il numero di tali giunzioni:",
+    "opzioni": [
+      "a) può essere qualsiasi.",
+      "b) è maggiore di 40;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Per smaltire 40 Erlang servono più di 40 giunzioni: con 40 una parte del traffico sarebbe bloccata."
+  },
+  {
+    "id": 61,
+    "tipo": "singola",
+    "domanda": "Un modo di trasferimento a pacchetto",
+    "opzioni": [
+      "a) può operare in modalità con connessione ma, a differenza delle reti a circuito, non può garantire un determinato livello prestazionale, neppure in senso probabilistico",
+      "b) può operare sia con modalità che richiedano il mantenimento di informazioni di stato nei sistemi intermedi (stateful) sia con modalità che non lo richiedano (stateless)",
+      "c) opera solo in modalità a domanda in quanto la pre-assegnazione può essere attuata solo in reti a circuito"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Il pacchetto può usare modalita' con stato (connessione) oppure senza stato (datagramma)."
+  },
+  {
+    "id": 62,
+    "tipo": "singola",
+    "domanda": "L’architettura protocollare del piano di utente di un modo a circuito operante in modalità commutata",
+    "opzioni": [
+      "a) non contiene funzionalità di strato di rete poiché le operazioni di instradamento sono effettuate una volta per tutte all’atto della installazione iniziale dei commutatori e aggiornate solo in caso di necessità (ad es. guasti o installazione di nuovi collegamenti)",
+      "b) non contiene funzionalità di strato di rete poiché non sono previste nemmeno quelle di strato di collegamento ed in mancanza di funzioni di recupero di errore non è possibile individuare con precisione la strada da far percorrere ad una unità informativa",
+      "c) non contiene funzionalità di strato di rete nei sistemi di rilegamento poiché le operazioni di instradamento sono svolte durante la fase di instaurazione"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Nel circuito l'instradamento avviene in instaurazione; il piano utente interno non instrada ogni unità."
+  },
+  {
+    "id": 63,
+    "tipo": "singola",
+    "domanda": "Una multiplazione statica opera su un canale suddiviso in Intervalli Temporali (IT) e organizzato in trame. La trama ha la durata di 0.5 ?s. Ciascun IT contiene 10 bit. Qual’è il numero minimo di IT che debbono essere assegnati per servire con sovramultiplazione e senza perdita una sorgente continua che emette al ritmo binario di 35 Mbit/s?",
+    "opzioni": [
+      "a) 2",
+      "b) 4",
+      "c) 3"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Ogni IT trasporta 10 bit ogni 0,5 microsecondi, pari a 20 Mbit/s; ne servono due per superare 35 Mbit/s."
+  },
+  {
+    "id": 64,
+    "tipo": "singola",
+    "domanda": "Una pre-assegnazione collettiva delle risorse è utilizzata:",
+    "opzioni": [
+      "a) per evitare il verificarsi delle contese di utilizzazione",
+      "b) per aumentare l’efficienza di utilizzazione delle risorse rispetto all’assegnazione a domanda",
+      "c) per fornire maggiori garanzie prestazionali all’utenza durante l’utilizzo delle risorse rispetto ad una assegnazione a domanda"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "La riserva collettiva può controllare l'ammissione e migliorare le garanzie rispetto alla richiesta non prenotata."
+  },
+  {
+    "id": 65,
+    "tipo": "singola",
+    "domanda": "Perché un nodo a commutazione di circuito a divisione di tempo può essere definito temporalmente trasparente?",
+    "opzioni": [
+      "a) perché non si ha memorizzazione dei dati;",
+      "b) perché gli slot trasferiti sono di lunghezza costante.",
+      "c) perché lo scambio di intervallo temporale è uguale per tutti gli slot relativi alla stessa connessione;"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Lo scambio temporale costante per gli slot della stessa connessione mantiene costante il ritardo introdotto."
+  },
+  {
+    "id": 66,
+    "tipo": "singola",
+    "domanda": "Nella commutazione a pacchetto senza connessione le risorse di elaborazione in ogni nodo:",
+    "opzioni": [
+      "a) sono coinvolte per risolvere le contese di utilizzazione sui rami uscenti",
+      "b) sono coinvolte durante la fase di trasferimento dell’informazione",
+      "c) non sono mai coinvolte"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "I nodi elaborano i pacchetti durante il trasferimento per instradarli e gestire le risorse uscenti."
+  },
+  {
+    "id": 67,
+    "tipo": "singola",
+    "domanda": "Si consideri il trasferimento, attraverso una rete a pacchetto senza connessione, di un messaggio di dati M; ai fini dell’ottimizzazione del carico di elaborazione nei nodi:",
+    "opzioni": [
+      "a) non si ha dipendenza dalla dimensione dei pacchetti.",
+      "b) è conveniente utilizzare pochi pacchetti ma di dimensione elevata;",
+      "c) è conveniente utilizzare molti pacchetti ma di dimensione ridotta;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Pacchetti più grandi riducono le intestazioni e le operazioni di elaborazione necessarie per un messaggio."
+  },
+  {
+    "id": 68,
+    "tipo": "singola",
+    "domanda": "In uno schema di multiplazione statica TDM, l’indirizzamento implicito delle Unità di Dati implica l’impiego dell’organizzazione dell’asse dei tempi in trame periodiche.",
+    "opzioni": [
+      "a) vero.",
+      "b) falso."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "La posizione temporale di uno slot è implicita solo se la sequenza è organizzata in trame periodiche."
+  },
+  {
+    "id": 69,
+    "tipo": "singola",
+    "domanda": "In un’architettura di comunicazione, entità appartenenti ad uno strato N:",
+    "opzioni": [
+      "a) possono cooperare con entità alla pari remote, mediante un protocollo di comunicazione dello strato N, ovvero con le entità locali degli strati adiacenti allo strato N (N-1 e N+1);",
+      "b) possono cooperare con entità alla pari locali oppure con entità remote degli strati adiacenti allo strato N (N-1 e N+1), mediante un protocollo di comunicazione dello strato N;",
+      "c) possono cooperare con entità remote di un qualunque altro strato funzionale;"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Le entità usano il protocollo dello stesso strato con i pari remoti e i servizi degli strati adiacenti localmente."
+  },
+  {
+    "id": 70,
+    "tipo": "singola",
+    "domanda": "L’architettura protocollare di un modo di trasferimento a circuito, nei nodi interni alla rete (non terminali)",
+    "opzioni": [
+      "a) prevede funzionalità di strato 3 solo nel piano di segnalazione",
+      "b) prevede funzionalità di strato 3 sia nel piano di utente che in quello di segnalazione",
+      "c) prevede solo funzionalità di strato 1 sia nel piano di utente che in quello di segnalazione"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Nei nodi interni il circuito usa il livello di rete nel piano di segnalazione per instaurare il percorso, non nel piano utente."
+  },
+  {
+    "id": 71,
+    "tipo": "singola",
+    "domanda": "Lo strato di trasporto",
+    "opzioni": [
+      "a) può operare solo in modalità con connessione",
+      "b) ha funzionalità che possono essere posizionate sia nei sistemi terminali che in un qualunque sistema di rete",
+      "c) cerca di colmare eventuali deficienze e fluttuazioni della qualità di servizio delle connessioni di rete disponibili e ottimizzare l'uso del servizio di rete in modo da poter garantire, al costo minimo, le prestazioni richieste"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Il trasporto compensa le variazioni del servizio di rete e cerca di fornire alle applicazioni la qualità richiesta."
+  },
+  {
+    "id": 72,
+    "tipo": "singola",
+    "domanda": "Una multiplazione statica opera su un canale suddiviso in Intervalli Temporali (IT) e organizzato in trame. La trama ha la durata di 50 ns. Ciascun IT contiene 15 bit. Se si opera una sotto-multiplazione con l’assegnazione di un IT a cadenza di multitrama, qual’è il numero di trame-base di cui è composta la multitrama necessaria per servire una sorgente continua che emette al ritmo binario di 102 Mbit/s?",
+    "opzioni": [
+      "a) 10",
+      "b) 2",
+      "c) 3"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Un IT fornisce 15 bit ogni 50 ns, cioe' 300 Mbit/s; ogni due trame offre 150 Mbit/s, mentre ogni tre non basta."
+  },
+  {
+    "id": 73,
+    "tipo": "singola",
+    "domanda": "Con riferimento all’operazione di segmentazione svolta dall’(N)-strato su una (N)-SDU, qual è la componente delle (N)-PCI contenute nelle (N)-PDU associate ad ogni segmento che rimane invariata in tale operazione?",
+    "opzioni": [
+      "a) la componente di indirizzo di destinazione",
+      "b) la componente per il controllo d’errore su ogni (N)-PDU",
+      "c) la componente per assicurare un corretto assemblaggio in ricezione"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "L'indirizzo di destinazione resta uguale nei segmenti; i controlli d'errore si ricalcolano e le informazioni di sequenza variano."
+  },
+  {
+    "id": 74,
+    "tipo": "singola",
+    "domanda": "Come è possibile migliorare il grado di trasparenza temporale in una rete operante con modalità di trasferimento a pacchetto?",
+    "opzioni": [
+      "a) aumentando il grado di utilizzazione dei rami;",
+      "b) aumentando le dimensioni delle memorie dei nodi;",
+      "c) aumentando, a parità di carico da smaltire, la capacità di trasferimento dei rami."
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "A parita' di carico, più capacità riduce l'utilizzazione dei rami e i ritardi variabili di accodamento."
+  },
+  {
+    "id": 75,
+    "tipo": "singola",
+    "domanda": "In un’architettura di comunicazione, le entità alla pari di un generico strato N appartenenti a sistemi diversi:",
+    "opzioni": [
+      "a) comunicano fisicamente tra loro.",
+      "b) comunicano fisicamente con le entità degli strati adiacenti (N+1 e N–1) nell’ambito del medesimo sistema e virtualmente tra loro, attraverso la mediazione delle entità di strato inferiore.",
+      "c) non hanno esigenze di comunicazione reciproca."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Le entità adiacenti interagiscono localmente tramite servizi; i pari remoti comunicano virtualmente attraverso gli strati inferiori."
+  },
+  {
+    "id": 76,
+    "tipo": "singola",
+    "domanda": "Quale delle seguenti strategie di commutazione implica minor complessità nei nodi di una rete in termini di capacità di elaborazione, durante la fase di trasmissione?",
+    "opzioni": [
+      "a) commutazione di pacchetto con connessione.",
+      "b) commutazione di circuito;",
+      "c) commutazione di pacchetto senza connessione;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Una volta instaurato il circuito, l'inoltro non richiede elaborazione d'intestazione per ogni pacchetto."
+  },
+  {
+    "id": 77,
+    "tipo": "singola",
+    "domanda": "Il grado di trasparenza temporale di una rete di telecomunicazioni dipende in primo luogo:",
+    "opzioni": [
+      "a) dalle componenti di ritardo variabili introdotte dal modo di trasferimento scelto.",
+      "b) dall’entità dei ritardi di trasferimento tra i nodi della rete.",
+      "c) dalla durata delle comunicazioni degli utenti."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "La trasparenza temporale dipende soprattutto dalle variazioni di ritardo introdotte dal modo di trasferimento."
+  },
+  {
+    "id": 78,
+    "tipo": "singola",
+    "domanda": "L'instaurazione di una (N)-connessione da parte di un (N)-utente richiede un preventivo accordo:",
+    "opzioni": [
+      "a) con gli (N)-utenti con cui si desidera comunicare e con l'(N)-fornitore;",
+      "b) solo con gli (N)-utenti con cui si desidera comunicare;",
+      "c) solo con l'(N)-fornitore."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Instaurare la connessione richiede accordo tra gli utenti coinvolti e il fornitore del servizio."
+  },
+  {
+    "id": 79,
+    "tipo": "singola",
+    "domanda": "Si consideri una semplice rete telefonica con 2 centrali locali di commutazione connesse tra loro mediante un numero di linee di giunzione pari a x; il numero di utenti connessi alle due centrali locali è pari ad N e M rispettivamente, con N<M. In tali condizioni",
+    "opzioni": [
+      "a) x è tipicamente posto ad un valore uguale al minimo tra N ed M; qualora si voglia diminuire la probabilità che una linea di giunzione non sia disponibile, x è scelto pari ad un numero compreso tra N ed M mentre è sicuramente sprecato scegliere per x un numero superiore a M",
+      "b) se x è pari al minimo tra N ed M non vi è alcun vantaggio in termini di efficienza di uso delle linee rispetto ad una soluzione completamente magliata e priva di centrali di commutazione",
+      "c) x è tipicamente posto ad un valore inferiore al minimo tra N ed M, per sfruttare in modo efficiente le linee di giunzione, al prezzo di avere una probabilità non nulla che una chiamata sia bloccata"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Un gruppo di giunzioni più piccolo del numero di utenti sfrutta la condivisione statistica, accettando una probabilità di blocco."
+  },
+  {
+    "id": 80,
+    "tipo": "singola",
+    "domanda": "Con riferimento ad un servizio di strato N, una (N)-funzione svolta da una (N)-entità:",
+    "opzioni": [
+      "a) è sempre visibile all’(N)-interfaccia tra l’(N+1)-strato e l’(N)-strato;",
+      "b) è sempre visibile all’(N-1)-interfaccia tra l’(N)-strato e l’(N-1)-strato;",
+      "c) è visibile all’(N)-interfaccia tra l’(N+1)-strato e l’(N)-strato se rientra tra le funzionalità che caratterizzano l’(N)-servizio."
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Una funzione è visibile all'interfaccia superiore solo se fa parte del servizio offerto dallo strato."
+  },
+  {
+    "id": 81,
+    "tipo": "singola",
+    "domanda": "Il traffico emesso da una sorgente di tipo VBR",
+    "opzioni": [
+      "a) è trasportato in modo più efficiente da una rete a pacchetto rispetto ad una rete a circuito purché si adotti una allocazione di banda di picco",
+      "b) è trasportato in modo più efficiente da una rete a pacchetto rispetto ad una rete a circuito solo se il guadagno statistico di multiplazione compensa l’inefficienza dovuta al trasporto delle intestazioni delle unità informative.",
+      "c) è sempre trasportato in modo più efficiente da una rete a circuito rispetto ad una rete a pacchetto"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Il pacchetto è più efficiente per VBR solo se il guadagno statistico supera l'overhead delle intestazioni."
+  },
+  {
+    "id": 82,
+    "tipo": "singola",
+    "domanda": "Una commutazione a pacchetto si accoppia all’impiego di una multiplazione sui rami uscenti che tipicamente è:",
+    "opzioni": [
+      "a) indifferentemente statica o dinamica",
+      "b) dinamica",
+      "c) statica"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La multiplazione dinamica assegna capacità in funzione dei pacchetti effettivamente presenti."
+  },
+  {
+    "id": 83,
+    "tipo": "singola",
+    "domanda": "Uno schema di multiplazione statica di base affascia 14 canali telefonici. Il segnale vocale è codificato con un campionamento a 8 kHz e con 4 bit/campione. Le trame dello schema di base sono emesse con una frequenza di 8000 trame/s e ogni IT della trama ha lunghezza di 4 bit; ogni trama trasporta 14 canali telefonici più un ulteriore IT dedicato al trasporto della segnalazione. Per trasferire l’informazione di segnalazione relativa ai canali telefonici, si segue una modalità del tipo “associata al canale” e si opera con uno schema di multiplazione statica a multitrama sovrapposto a quello di base sopra descritto. Un IT della trama base viene utilizzato a periodicità fissa per trasferire in modo paritetico l’informazione di segnalazione associata a 2 canali telefonici. All’informazione di segnalazione globalmente associata ai canali telefonici debbono essere aggiunti, per ogni multitrama, 4 bit di controllo. Conseguentemente la capacità del canale di segnalazione associato a una chiamata è uguale a:",
+    "opzioni": [
+      "a) 2 kbit/s.",
+      "b) 8 kbit/s.",
+      "c) 4 kbit/s.",
+      "d) 1.032 kbit/s."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "I 14 canali richiedono 7 IT per segnalazione; con 4 bit di controllo servono 8 trame: ogni chiamata riceve 2 bit per multitrama da 1 ms, cioe' 2 kbit/s."
+  },
+  {
+    "id": 84,
+    "tipo": "singola",
+    "domanda": "Le contese di utilizzazione:",
+    "opzioni": [
+      "a) possono aver luogo con qualunque strategia di assegnazione delle risorse.",
+      "b) possono aver luogo esclusivamente nel caso di una assegnazione a domanda; le strategie di pre- assegnazione sono infatti tese proprio ad evitare l'insorgere di tale congestione.",
+      "c) possono aver luogo con una strategia di assegnazione a domanda o con una qualunque strategia di pre-assegnazione collettiva, ma non con una strategia di pre-assegnazione individuale."
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "La contesa d'uso è possibile con richiesta a domanda o pool collettivo, ma non con assegnazione individuale esclusiva."
+  },
+  {
+    "id": 85,
+    "tipo": "singola",
+    "domanda": "Uno schema di multiplazione statica di base affascia 14 canali telefonici. Il segnale vocale è codificato con un campionamento a 8 kHz e con 4 bit/campione. Le trame dello schema di base sono emesse con una frequenza di 8000 trame/s e ogni IT della trama ha lunghezza di 4 bit. Per trasferire l’informazione di segnalazione relativa ai canali telefonici, si segue una modalità del tipo “associata al canale” e si opera con uno schema di multiplazione statica a multitrama sovrapposto a quello di base sopra descritto. Un ulteriore IT viene aggiunto ai 14 IT dei canali telefonici, portandola così la trama base a 15 IT. Tale quindicesimo IT viene utilizzato a periodicità fissa per trasferire in modo paritetico l’informazione di segnalazione associata a 2 canali telefonici. Infine, all’informazione di segnalazione globalmente associata ai canali telefonici debbono essere aggiunti, per ogni multitrama, 4 bit di controllo. Conseguentemente la capacità del canale di segnalazione associato a una chiamata è uguale a",
+    "opzioni": [
+      "a) 2.285 kbit/s.",
+      "b) 1.032 kbit/s.",
+      "c) 2 kbit/s."
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Ogni chiamata riceve 2 bit ogni multitrama da 8 trame (1 ms), cioe' una capacità di 2 kbit/s."
+  },
+  {
+    "id": 86,
+    "tipo": "singola",
+    "domanda": "Con riferimento ad una architettura protocollare OSI la funzione di suddivisione implica che una (N)- connessione sia posta in corrispondenza con due o più (N-1)-connessioni. In questo caso occorre provvedere a:",
+    "opzioni": [
+      "a) segmentare necessariamente, in emissione, le (N)-SDU appartenenti alla (N)-connessione",
+      "b) effettuare, in ricezione, un eventuale risequenziamento delle (N)-PDU associate alla stessa (N)- connessione;",
+      "c) effettuare, in ricezione, un eventuale risequenziamento delle (N)-PDU trasferite sulla stessa (N-1)- connessione."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La suddivisione richiede di riordinare le unità della stessa connessione N quando arrivano da connessioni inferiori diverse."
+  },
+  {
+    "id": 87,
+    "tipo": "singola",
+    "domanda": "Le strategie di pre-assegnazione collettiva e di assegnazione a domanda differiscono nel fatto che la prima, grazie alla pre-assegnazione di risorse, evita le contese di utilizzazione.",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "La riserva collettiva non assegna una risorsa esclusiva a ogni attività e non elimina tutte le contese d'uso."
+  },
+  {
+    "id": 88,
+    "tipo": "singola",
+    "domanda": "Se ad un multiplatore con fila di attesa non nulla e finita e capacità di uscita pari a C (bit/s) si offre un traffico costituito da una sovrapposizione di N sorgenti ON-OFF con ritmo binario di picco pari a Fp e ritmo binario medio pari a Fm",
+    "opzioni": [
+      "a) le prestazioni in termini di ritardo di coda sono mediamente peggiori rispetto ad una sovrapposizione di sorgenti CBR con uguale frequenza media",
+      "b) la capacità C deve essere posta almeno pari a N*Fp, altrimenti si riesce ad evitare il verificarsi di fenomeni di perdita di informazione, nemmeno dimensionando opportunamente la fila di attesa",
+      "c) la capacità C può essere posta ad un valore anche inferiore a N*Fm, purché si dimensioni la fila di attesa in modo da limitare le perdite al di sotto della soglia desiderata"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "A parita' di media, le sorgenti ON-OFF sono più variabili delle CBR e producono maggiori ritardi di coda."
+  },
+  {
+    "id": 89,
+    "tipo": "singola",
+    "domanda": "L'instaurazione di una (N)-connessione richiede il preventivo accordo:",
+    "opzioni": [
+      "a) solo tra le due (N+1)-entità che desiderano comunicare;",
+      "b) solo tra la (N+1)-entità che richiede la connessione e l'(N)-servizio che fornisce i mezzi per soddisfare questa esigenza;",
+      "c) tra tre parti: le due (N+1)-entità che desiderano comunicare e l'(N)-servizio che fornisce loro i mezzi per soddisfare questa esigenza."
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Una connessione richiede l'accordo delle due entità utente e del servizio N che la fornisce."
+  },
+  {
+    "id": 90,
+    "tipo": "singola",
+    "domanda": "Un modo di trasferimento a pacchetto senza connessione",
+    "opzioni": [
+      "a) richiede il mantenimento di informazioni di stato nei sistemi di commutazione",
+      "b) può usare uno schema di assegnazione delle risorse a pre-assegnazione collettiva o a domanda, in funzione delle scelte del progettista di rete",
+      "c) non può in alcun modo garantire un pre-determinato livello di prestazioni nel trasferimento delle informazioni"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Il datagramma è stateless, ma può condividere risorse con assegnazione a domanda o tramite pre-assegnazione."
+  },
+  {
+    "id": 91,
+    "tipo": "singola",
+    "domanda": "Nella segmentazione di una (N)-SDU in una molteplicità di (N)-PDU, la (N)-PCI inclusa in ogni (N)- PDU include informazioni che:",
+    "opzioni": [
+      "a) sono in parte identiche in tutte le (N)-PDU, e in parte sono diverse per individuare i differenti segmenti",
+      "b) sono completamente differenti per ogni (N)-PDU generata",
+      "c) sono identiche in tutte le (N)-PDU associate alla (N)-SDU"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "La PCI contiene campi comuni e campi specifici, come numeri di sequenza, per distinguere e ricomporre i segmenti."
+  },
+  {
+    "id": 92,
+    "tipo": "singola",
+    "domanda": "In un modo di trasferimento a pacchetto senza connessione è possibile utilizzare un criterio di assegnazione delle risorse di trasferimento:",
+    "opzioni": [
+      "a) soltanto a domanda;",
+      "b) soltanto con pre-assegnazione individuale o collettiva;",
+      "c) di qualunque tipo."
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "La strategia di assegnazione è indipendente dal fatto che il trasferimento sia senza connessione."
+  },
+  {
+    "id": 93,
+    "tipo": "singola",
+    "domanda": "Una pre-assegnazione collettiva delle risorse è utilizzata:",
+    "opzioni": [
+      "a) per evitare il verificarsi delle contese di utilizzazione",
+      "b) per aumentare l’efficienza potenziale di utilizzazione delle risorse rispetto all’assegnazione a domanda",
+      "c) per migliorare l’efficienza potenziale di utilizzazione delle risorse rispetto ad una pre-assegnazione individuale"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Condividere un pool è potenzialmente più efficiente che assegnare una risorsa esclusiva a ogni attività."
+  },
+  {
+    "id": 94,
+    "tipo": "singola",
+    "domanda": "In un’architettura di comunicazione, le entità appartenenti a strati adiacenti:",
+    "opzioni": [
+      "a) comunicano virtualmente tra loro, attraverso la mediazione delle entità di strato inferiore",
+      "b) comunicano direttamente tra loro se appartengono allo stesso sistema",
+      "c) non hanno esigenze di comunicazione reciproca"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Le entità di strati adiacenti nello stesso sistema comunicano direttamente tramite l'interfaccia di servizio."
+  },
+  {
+    "id": 95,
+    "tipo": "singola",
+    "domanda": "Il concetto di stratificazione di una architettura di comunicazione si può riassumere in:",
+    "opzioni": [
+      "a) raggruppamento di funzioni simili per logica e tecnologia in insiemi omogenei organizzati gerarchicamente.",
+      "b) raggruppamento, in uno strato, di tutte le possibili funzioni appartenenti a un dato sistema;"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "La stratificazione organizza gerarchicamente gruppi omogenei di funzioni simili per logica e tecnologia."
+  },
+  {
+    "id": 96,
+    "tipo": "singola",
+    "domanda": "In un'architettura protocollare lo strato (N) offre un servizio con connessione. Ciò implica che:",
+    "opzioni": [
+      "a) lo strato (N+1) deve offrire un servizio con connessione.",
+      "b) lo strato (N-1) deve offrire un servizio con connessione;",
+      "c) lo strato (N-1) può offrire un servizio con o senza connessione;"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Un servizio N con connessione può essere implementato sopra un servizio N-1 con o senza connessione."
+  },
+  {
+    "id": 97,
+    "tipo": "singola",
+    "domanda": "Una comunicazione inizializzata su base chiamata, cioè attivata in caso di bisogno, e non su base permanente",
+    "opzioni": [
+      "a) conduce tipicamente a perdite di efficienza delle risorse trasmissive rispetto ad una gestione su base permanente poiché è attiva solo quando l’utente ne fa richiesta",
+      "b) può essere rifiutata dalla rete, in caso di congestione delle risorse",
+      "c) non richiede lo scambio di informazione di segnalazione tra utente e rete"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Una comunicazione attivata su chiamata può essere rifiutata se le risorse sono congestionate."
+  },
+  {
+    "id": 98,
+    "tipo": "singola",
+    "domanda": "Nella ambito di un servizio di (N)-strato con connessione, una volta completata la fase di instaurazione:",
+    "opzioni": [
+      "a) le informazioni di utente devono essere accompagnate da un indirizzamento completo relativo agli (N- 1)-SAP.",
+      "b) le informazioni di utente devono essere accompagnate da un indirizzamento completo delle parti coinvolte;",
+      "c) le informazioni di utente possono essere accompagnate da informazioni di protocollo in misura ridotta rispetto a un indirizzamento completo delle parti coinvolte;"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Dopo l'instaurazione bastano identificatori di connessione e informazioni di protocollo ridotte."
+  },
+  {
+    "id": 99,
+    "tipo": "singola",
+    "domanda": "Una comunicazione di tipo punto-multipunto",
+    "opzioni": [
+      "a) raggiunge un sotto-insieme degli utenti di una data rete di telecomunicazioni",
+      "b) occupa le stesse risorse di rete dell’insieme di chiamate punto-punto equivalenti e necessarie a connettere il punto di origine con tutti i punti di destinazione raggiunti dalla chiamata punto- multipunto",
+      "c) raggiunge tutti gli utenti di una data rete di telecomunicazioni"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Una comunicazione punto-multipunto raggiunge un sottoinsieme dei destinatari e può condividere le risorse di rete."
+  },
+  {
+    "id": 100,
+    "tipo": "singola",
+    "domanda": "Si desidera utilizzare in modo condiviso una risorsa di trasferimento con modalità di multiplazione dinamica. Se i servizi applicativi hanno requisiti di tempo-reale, quale dimensione di buffer di multiplazione è la più indicata per il solo soddisfacimento di questo specifico requisito?",
+    "opzioni": [
+      "a) dimensione molto elevata",
+      "b) la dimensione non ha influenza sul rispetto dei requisiti di tempo-reale",
+      "c) dimensione nulla"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Per il tempo reale un buffer nullo evita l'attesa in coda, che è la componente variabile da minimizzare."
+  }
+]

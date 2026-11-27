@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="Quiz universitario di Reti: ripasso e simulazione d'esame.">
+    <title>Domande Reti — Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="topbar-actions">
+          <button class="button button-quiet header-home" id="home-button" type="button" hidden>
+            <span aria-hidden="true">←</span> Scelta test
+          </button>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+            <span id="theme-icon" aria-hidden="true">☾</span>
+            <span id="theme-label">Modalità notte</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">Domande <span>Reti</span></h1>
+      </section>
+
+      <div id="loading-state" class="message-state">
+        <span class="loader" aria-hidden="true"></span>
+        <p>Sto preparando le domande…</p>
+      </div>
+
+      <div id="error-state" class="message-state error-state" hidden>
+        <span class="state-symbol" aria-hidden="true">!</span>
+        <h2>Non riesco a caricare il quiz</h2>
+        <p id="error-message">Controlla che il file domande.json sia disponibile.</p>
+        <button class="button button-secondary" id="retry-button" type="button">Riprova</button>
+      </div>
+
+      <section class="mode-selector" id="mode-selector" aria-labelledby="mode-title" hidden>
+        <div class="mode-heading">
+          <p class="eyebrow">SCEGLI IL TUO TEST</p>
+          <h2 id="mode-title">Come vuoi esercitarti?</h2>
+        </div>
+        <div class="mode-grid">
+          <button class="mode-card" id="full-mode-button" type="button">
+            <span class="mode-card-kicker">RIPASSO COMPLETO</span>
+            <strong>Tutte le <span id="full-question-count">100</span> domande</strong>
+            <span class="mode-card-description">Procedi con calma e rivedi gli errori alla fine.</span>
+          </button>
+          <button class="mode-card" id="simulation-mode-button" type="button">
+            <span class="mode-card-kicker">SIMULAZIONE D'ESAME</span>
+            <strong>10 domande casuali</strong>
+            <span class="mode-card-description">Prova a tempo: 20 minuti, come all'esame.</span>
+          </button>
+        </div>
+        <p class="mode-note">Le risposte incerte sono segnalate durante il test. Il punteggio segue il criterio del compito: +2, −1, 0.</p>
+      </section>
+
+      <section class="full-settings" id="full-settings" aria-labelledby="full-settings-title" hidden>
+        <div class="mode-heading">
+          <p class="eyebrow">RIPASSO COMPLETO</p>
+          <h2 id="full-settings-title">Quando vuoi vedere la correzione?</h2>
+          <p class="settings-intro">Scegli come verificare le risposte durante il ripasso delle 100 domande.</p>
+        </div>
+        <fieldset class="correction-options">
+          <legend class="visually-hidden">Modalità di correzione</legend>
+          <label class="correction-option">
+            <input type="radio" name="correction-mode" value="manual" checked>
+            <span class="correction-option-copy">
+              <strong>Verifica una domanda alla volta</strong>
+              <span>Premi “Verifica risposta” quando vuoi vedere correttezza e spiegazione. Dopo la verifica, la risposta si blocca.</span>
+            </span>
+          </label>
+          <label class="correction-option">
+            <input type="radio" name="correction-mode" value="automatic">
+            <span class="correction-option-copy">
+              <strong>Correzione immediata</strong>
+              <span>Per le domande a risposta singola, la correzione appare appena selezioni un'opzione.</span>
+            </span>
+          </label>
+          <label class="correction-option">
+            <input type="radio" name="correction-mode" value="end">
+            <span class="correction-option-copy">
+              <strong>Correzione alla fine</strong>
+              <span>Rispondi senza vedere gli esiti; troverai le correzioni nel riepilogo finale.</span>
+            </span>
+          </label>
+        </fieldset>
+        <div class="settings-footer">
+          <button class="button button-quiet" id="settings-back-button" type="button">
+            <span aria-hidden="true">←</span> Indietro
+          </button>
+          <button class="button button-primary" id="start-full-quiz-button" type="button">Inizia ripasso <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="quiz-layout" id="quiz-layout" aria-label="Quiz" hidden>
+        <aside class="progress-card" aria-label="Avanzamento del quiz">
+          <div class="progress-heading">
+            <span class="eyebrow" id="mode-label">RIPASSO COMPLETO</span>
+            <span class="progress-icon" aria-hidden="true">↗</span>
+          </div>
+          <p class="progress-count"><span id="answered-count">0</span><span class="progress-divider">/</span><span id="total-count">—</span></p>
+          <p class="progress-caption">domande con risposta</p>
+          <nav class="question-map" id="question-map" aria-label="Navigazione domande"></nav>
+          <div class="timer-card" id="timer-card" hidden>
+            <span>Tempo rimanente</span>
+            <strong id="timer" role="timer" aria-live="off">20:00</strong>
+          </div>
+        </aside>
+
+        <section class="question-card" aria-live="polite" aria-labelledby="question-title">
+          <div id="quiz-content">
+            <div class="question-meta">
+              <span class="question-index" id="question-index">DOMANDA 1</span>
+              <details class="uncertainty-disclosure" id="uncertainty-disclosure" hidden>
+                <summary class="question-type">Risposta da verificare</summary>
+                <p class="uncertainty-note" id="uncertainty-note" role="note"></p>
+              </details>
+            </div>
+            <h2 id="question-title"></h2>
+            <p class="selection-hint" id="selection-hint"></p>
+            <fieldset class="options-list" id="options-list">
+              <legend class="visually-hidden">Scegli una risposta</legend>
+            </fieldset>
+            <div class="answer-check">
+              <button class="button button-primary" id="verify-answer-button" type="button" hidden>Verifica risposta</button>
+              <div id="answer-feedback" role="status" aria-live="polite" hidden></div>
+            </div>
+
+            <div class="question-footer">
+              <button class="button button-quiet" id="previous-button" type="button">
+                <span aria-hidden="true">←</span> Indietro
+              </button>
+              <div class="footer-actions">
+                <button class="button button-primary" id="next-button" type="button" hidden>Avanti <span aria-hidden="true">→</span></button>
+                <button class="button button-primary" id="finish-button" type="button" hidden>Concludi prova <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="results-layout" id="results-layout" hidden aria-labelledby="result-title">
+        <div class="question-card result-card">
+          <div class="result-state">
+            <div class="result-badge" aria-hidden="true">✦</div>
+            <p class="eyebrow" id="result-mode">PROVA COMPLETATA</p>
+            <h2 id="result-title">Ottimo lavoro!</h2>
+            <p class="result-summary" id="result-summary"></p>
+            <div class="result-score">
+              <strong id="final-score">0</strong>
+              <span> punti</span>
+            </div>
+            <div class="result-stats">
+              <span><strong id="final-correct">0</strong> corrette</span>
+              <span><strong id="final-incorrect">0</strong> errate</span>
+              <span><strong id="final-skipped">0</strong> in bianco</span>
+            </div>
+          </div>
+          <section class="review-section" aria-labelledby="review-title">
+            <h3 id="review-title">Risposte da rivedere</h3>
+            <div class="review-list" id="review-list"></div>
+          </section>
+          <div class="results-footer">
+            <button class="button button-primary" id="back-to-modes-button" type="button">Torna alla scelta dei test</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
