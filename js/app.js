@@ -7,6 +7,11 @@
     errorMessage: document.getElementById("error-message"),
     retry: document.getElementById("retry-button"),
     modeSelector: document.getElementById("mode-selector"),
+    modeBack: document.getElementById("mode-back-button"),
+    subjectSelector: document.getElementById("subject-selector"),
+    retiSubject: document.getElementById("reti-subject-button"),
+    internetSubject: document.getElementById("internet-subject-button"),
+    finalExam: document.getElementById("final-exam-button"),
     fullSettings: document.getElementById("full-settings"),
     settingsBack: document.getElementById("settings-back-button"),
     startFullQuiz: document.getElementById("start-full-quiz-button"),
@@ -44,20 +49,22 @@
     reviewList: document.getElementById("review-list"),
     backToModes: document.getElementById("back-to-modes-button"),
     themeToggle: document.getElementById("theme-toggle"),
-    themeIcon: document.getElementById("theme-icon"),
-    themeLabel: document.getElementById("theme-label")
+    themeInput: document.getElementById("theme-input")
   };
 
   const uncertainAnswers = new Map([
-    [6, [0, 1]],
-    [25, [1, 2]],
-    [72, [1, 2]],
-    [90, [1, 2]],
-    [92, [0, 2]]
+    ["reti:6", [0, 1]],
+    ["reti:25", [1, 2]],
+    ["reti:72", [1, 2]],
+    ["reti:90", [1, 2]],
+    ["reti:92", [0, 2]]
   ]);
   const simulationQuestionCount = 10;
   const simulationDurationSeconds = 20 * 60;
   let questions = [];
+  let networkQuestions = [];
+  let internetQuestions = [];
+  let selectedSubject = null;
   let activeQuestions = [];
   let answers = [];
   let visited = [];
@@ -89,19 +96,24 @@
   async function loadQuestions() {
     showState("loading");
     try {
-      const response = await fetch("data/domande.json");
-      if (!response.ok) {
-        throw new Error(`Il server ha risposto con stato ${response.status}.`);
+      const [networkResponse, internetResponse] = await Promise.all([
+        fetch("data/domande.json"),
+        fetch("data/domande-internet.json")
+      ]);
+      if (!networkResponse.ok || !internetResponse.ok) {
+        throw new Error(`Il server ha risposto con stato ${networkResponse.status}/${internetResponse.status}.`);
       }
 
-      const data = await response.json();
-      if (!Array.isArray(data) || data.length === 0 || !data.every(isValidQuestion)) {
-        throw new Error("Il file data/domande.json non rispetta il formato previsto o non contiene domande valide.");
+      const networkData = await networkResponse.json();
+      const internetData = await internetResponse.json();
+      if (!Array.isArray(networkData) || networkData.length === 0 || !networkData.every(isValidQuestion)
+        || !Array.isArray(internetData) || internetData.length === 0 || !internetData.every(isValidQuestion)) {
+        throw new Error("Uno dei file delle domande non rispetta il formato previsto o non contiene domande valide.");
       }
 
-      questions = data;
-      elements.fullQuestionCount.textContent = String(questions.length);
-      showState("modes");
+      networkQuestions = networkData.map((question) => ({ ...question, materia: "reti" }));
+      internetQuestions = internetData.map((question) => ({ ...question, materia: "internet" }));
+      showState("subjects");
     } catch (error) {
       elements.errorMessage.textContent = error instanceof Error
         ? `${error.message} Avvia l'app tramite un server web (ad esempio GitHub Pages o Live Server).`
@@ -113,6 +125,7 @@
   function showState(state) {
     elements.loading.hidden = state !== "loading";
     elements.error.hidden = state !== "error";
+    elements.subjectSelector.hidden = state !== "subjects";
     elements.modeSelector.hidden = state !== "modes";
     elements.fullSettings.hidden = state !== "full-settings";
     elements.quizLayout.hidden = state !== "quiz";
@@ -133,9 +146,14 @@
     stopTimer();
     currentMode = mode;
     correctionMode = mode === "full" ? selectedCorrectionMode : "end";
+    const sourceQuestions = selectedSubject === "final"
+      ? networkQuestions.concat(internetQuestions)
+      : selectedSubject === "internet"
+        ? internetQuestions
+        : networkQuestions;
     activeQuestions = mode === "simulation"
-      ? shuffledQuestions(questions).slice(0, Math.min(simulationQuestionCount, questions.length))
-      : questions.slice();
+      ? shuffledQuestions(sourceQuestions).slice(0, Math.min(simulationQuestionCount, sourceQuestions.length))
+      : sourceQuestions.slice();
     answers = activeQuestions.map(() => null);
     visited = activeQuestions.map(() => false);
     verified = activeQuestions.map(() => false);
@@ -192,7 +210,7 @@
   }
 
   function renderUncertaintyNote(question, container) {
-    const possibleAnswers = uncertainAnswers.get(question.id);
+    const possibleAnswers = uncertainAnswers.get(`${question.materia || "reti"}:${question.id}`);
     container.hidden = !possibleAnswers;
     container.textContent = possibleAnswers
       ? `La risposta potrebbe essere ${possibleAnswers.map((index) => `${String.fromCharCode(97 + index)})`).join(" oppure ")}.`
@@ -416,19 +434,20 @@
     stopTimer();
     completed = false;
     currentMode = null;
+    selectedSubject = null;
     activeQuestions = [];
     answers = [];
     visited = [];
     verified = [];
     elements.timerCard.hidden = true;
-    showState("modes");
+    showState("subjects");
   }
 
   function setDarkMode(enabled) {
     document.body.dataset.theme = enabled ? "dark" : "light";
-    elements.themeToggle.setAttribute("aria-pressed", String(enabled));
-    elements.themeIcon.textContent = enabled ? "☀" : "☾";
-    elements.themeLabel.textContent = enabled ? "Modalità chiara" : "Modalità notte";
+    elements.themeInput.checked = enabled;
+    elements.themeInput.setAttribute("aria-label", enabled ? "Disattiva modalità notte" : "Attiva modalità notte");
+    elements.themeToggle.title = enabled ? "Modalità chiara" : "Modalità notte";
     document.querySelector('meta[name="theme-color"]').content = enabled ? "#111a25" : "#f5f7fb";
   }
 
@@ -448,8 +467,28 @@
     updateAnswerCheckControls();
     updateProgress();
   });
+  function openTestModes(subject) {
+    selectedSubject = subject;
+    questions = subject === "internet"
+      ? internetQuestions
+      : networkQuestions;
+    elements.fullQuestionCount.textContent = String(questions.length);
+    document.querySelector("#full-settings-title").textContent =
+      subject === "internet" ? "Ripasso di Fondamenti di Internet" : "Ripasso di Reti";
+    document.querySelector("#full-settings .settings-intro").textContent =
+      `Scegli come verificare le risposte durante il ripasso delle ${questions.length} domande.`;
+    showState("modes");
+  }
+
+  elements.retiSubject.addEventListener("click", () => openTestModes("reti"));
+  elements.internetSubject.addEventListener("click", () => openTestModes("internet"));
+  elements.finalExam.addEventListener("click", () => {
+    selectedSubject = "final";
+    startQuiz("simulation", "end");
+  });
   elements.fullMode.addEventListener("click", () => showState("full-settings"));
   elements.settingsBack.addEventListener("click", () => showState("modes"));
+  elements.modeBack.addEventListener("click", () => showState("subjects"));
   elements.startFullQuiz.addEventListener("click", () => {
     const selected = Array.from(elements.correctionModeInputs).find((input) => input.checked);
     if (!selected) {
@@ -480,8 +519,8 @@
   elements.finish.addEventListener("click", () => finishQuiz(false));
   elements.backToModes.addEventListener("click", returnToModes);
   elements.retry.addEventListener("click", loadQuestions);
-  elements.themeToggle.addEventListener("click", () => {
-    setDarkMode(document.body.dataset.theme !== "dark");
+  elements.themeInput.addEventListener("change", () => {
+    setDarkMode(elements.themeInput.checked);
   });
 
   setDarkMode(false);

@@ -1,0 +1,1484 @@
+[
+  {
+    "id": 1,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "La larghezza della finestra in trasmissione del protocollo TCP viene determinata sulla base di due valori: il valore di finestra segnalato dal ricevitore per scopi di controllo di flusso e il valore calcolato dall'entità emittente per il controllo di congestione.",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La finestra effettiva di TCP è il minimo tra la finestra pubblicizzata dal ricevitore e la congestion window: deve rispettare sia la capacità del ricevitore sia le condizioni della rete."
+  },
+  {
+    "id": 2,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Quanti indirizzi IP sono associati ad un elemento di Internet?",
+    "opzioni": [
+      "a) un unico indirizzo",
+      "b) tanti indirizzi quante sono le interfacce verso sottoreti diverse a cui l'elemento è connesso",
+      "c) una coppia di indirizzi per ogni interfaccia a cui l’elemento è connesso"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Gli indirizzi IP sono assegnati alle interfacce di rete, non al sistema nel suo complesso: un elemento collegato a più sottoreti può quindi avere più indirizzi."
+  },
+  {
+    "id": 3,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "La traduzione da indirizzo globale ad indirizzo locale in Internet",
+    "opzioni": [
+      "a) è necessaria soltanto nella sottorete di destinazione",
+      "b) è necessaria in corrispondenza di ogni sottorete attraversata (ivi incluse quella di origine e di destinazione)",
+      "c) non è sempre necessaria in corrispondenza di ogni sottorete attraversata (ivi incluse quella di origine e di destinazione)"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La risoluzione verso un indirizzo locale serve per consegnare il pacchetto sul collegamento corrente; non è una traduzione obbligatoria a ogni passaggio IP."
+  },
+  {
+    "id": 4,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Il protocollo TCP, grazie alla sua capacità di stabilire connessioni e di recuperare gli errori tramite ritrasmissione di pacchetti, è molto indicato a trasportare traffico interattivo conversazionale.",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "TCP ritrasmette i dati persi e mantiene l'ordine del flusso, ma attese e ritrasmissioni possono aumentare la latenza: per il traffico conversazionale in tempo reale questo può essere inadeguato."
+  },
+  {
+    "id": 5,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Il protocollo Stop&Wait può funzionare senza ambiguità:",
+    "opzioni": [
+      "a) usando un unico bit di numerazione delle Unità Informative.",
+      "b) solo se si usano due bit per la numerazione delle Unità Informative;",
+      "c) senza usare meccanismi di numerazione delle Unità Informative;"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Con un bit di sequenza si alternano i numeri 0 e 1, distinguendo una nuova unità da una ritrasmissione duplicata in Stop&Wait."
+  },
+  {
+    "id": 6,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Si consideri il trasferimento di dati tra le entità di strato di collegamento A e B, nel verso da A a B, mediante un protocollo Stop&Wait. Sia 0.5 ms il tempo necessario per trasmettere una trama informativa da A a B, 0.05 ms il tempo necessario per trasmettere una trama di riscontro da B ad A e 25 µs il ritardo di propagazione unidirezionale sull’interfaccia. In assenza di ri-trasmissioni, il coefficiente di utilizzazione del collegamento nel verso da A a B è limitato superiormente da",
+    "opzioni": [
+      "a) 1",
+      "b) 1/6",
+      "c) 5/6"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "In Stop&Wait si invia una trama per ciclo: l'utilizzazione è il tempo di trasmissione dati diviso per la durata totale del ciclo, inclusi riscontro e propagazione."
+  },
+  {
+    "id": 7,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Un meccanismo di strato 2 per la delimitazione e l’allineamento di trama basato su opportuni delimitatori (flag) contenenti particolari sequenze di bit posti all’inizio di ogni unità informativa, e sulla tecnica del bit stuffing",
+    "opzioni": [
+      "a) non riesce ad evitare che il flag sia contenuto nella SDU",
+      "b) può essere usato quando la dimensione della unità informativa è fissa e quando la relazione tra N (SDU) e N (PDU) è di tipo uno a uno",
+      "c) non consente di poter calcolare a priori la dimensione della PDU di strato 2"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Il bit stuffing impedisce che i dati imitino il flag, ma il numero di bit inseriti dipende dal contenuto; per questo la lunghezza della PDU non è sempre prevedibile in anticipo."
+  },
+  {
+    "id": 8,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Nell’ indirizzamento in Internet la maschera di sotto-rete:",
+    "opzioni": [
+      "a) è necessaria anche qualora si adotti la modalità di indirizzamento classful",
+      "b) distingue tra indirizzi in forma binaria e in rappresentazione “dotted”",
+      "c) serve a rendere noto ad ogni sistema in che modo il suo indirizzo IP è suddiviso"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "La maschera indica quali bit dell'indirizzo identificano la rete e quali l'host; non è una conversione tra rappresentazioni binarie e dotted."
+  },
+  {
+    "id": 9,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In quali dei seguenti protocolli di Internet sono implementati meccanismi di numerazione dei byte del flusso di dati trasmesso, di riscontro e di associazione di temporizzatori alle unità di dati?",
+    "opzioni": [
+      "a) in IP e TCP.",
+      "b) nel TCP;",
+      "c) in tutti i protocolli dello strato di trasporto (UDP e TCP);"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "TCP numera i byte, usa riscontri e timer per rilevare perdite e ritrasmettere; IP e UDP non offrono questi meccanismi di affidabilità."
+  },
+  {
+    "id": 10,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In un sistema ad accesso multiplo di tipo CSMA/CD può accadere che più utenti trasmettano nello stesso intervallo temporale e sulla stessa frequenza portante.",
+    "opzioni": [
+      "a) vero.",
+      "b) falso."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Con CSMA/CD due stazioni possono trovare il mezzo libero quasi contemporaneamente e iniziare a trasmettere prima che il segnale dell'altra le raggiunga, causando una collisione."
+  },
+  {
+    "id": 11,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Quali tra le seguenti coppie di campi dell’intestazione del datagramma IP rimane invariata a seguito dell’operazione di segmentazione effettuata in un nodo?",
+    "opzioni": [
+      "a) il Fragment Offset e l’Identification",
+      "b) l’indirizzo e il Total Length",
+      "c) l’indirizzo e il TTL (Time to Live)"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "La frammentazione modifica lunghezza e offset dei frammenti; gli indirizzi sorgente e destinazione restano gli stessi, mentre altri campi possono variare durante l'inoltro."
+  },
+  {
+    "id": 12,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "La gerarchizzazione degli schemi di indirizzamento in Internet è in primo luogo finalizzata:",
+    "opzioni": [
+      "a) alla minore occupazione del campo di indirizzo nei datagrammi IP",
+      "b) alla semplificazione delle operazioni di instradamento",
+      "c) alla facilitazione delle operazioni di traduzione da indirizzo mnemonico ad indirizzo IP"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Gli indirizzi gerarchici permettono di riassumere più destinazioni in prefissi di rete, riducendo le informazioni che i router devono consultare."
+  },
+  {
+    "id": 13,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Nello schema di accesso multiplo dinamico ALOHA una PDU viene ri-emessa quando la stazione emittente:",
+    "opzioni": [
+      "a) si accorge, ascoltando il mezzo trasmissivo, che la PDU ha subito una collisione;",
+      "b) non riceve un riscontro positivo per la PDU stessa e assume quindi che si siano verificate collisioni;",
+      "c) viene avvertita, dalla stazione ricevente, di una collisione avvenuta sul mezzo trasmissivo."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "ALOHA non ascolta il mezzo per rilevare una collisione mentre trasmette: la stazione presume un problema se non riceve il riscontro entro il tempo previsto."
+  },
+  {
+    "id": 14,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In una LAN operante con protocollo MAC del tipo CSMA-CD la lunghezza minima di una MAC-PDU:",
+    "opzioni": [
+      "a) e' indipendente dalla capacità trasmissiva;",
+      "b) e' direttamente proporzionale alla capacità trasmissiva.",
+      "c) e' inversamente proporzionale alla capacità trasmissiva;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La trama deve durare abbastanza da permettere di rilevare una collisione prima che la trasmissione termini; a bitrate maggiore occorrono più bit nello stesso intervallo."
+  },
+  {
+    "id": 15,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In un mezzo multiaccesso con accesso multiplo perfetto il valore massimo del coefficiente di utilizzazione del mezzo è uguale a 0,6, la lunghezza delle MAC PDU è 40 byte e il ritmo binario di trasmissione è 100 Mbit/s. Qual è il ritardo di propagazione massimo sul mezzo?",
+    "opzioni": [
+      "a) 0,266s",
+      "b) 4,68 ms",
+      "c) 2,13 s"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Nell'accesso perfetto il ritardo di propagazione riduce la quota di tempo utile: il limite di utilizzo dipende dal rapporto tra tale ritardo e il tempo di trasmissione della PDU."
+  },
+  {
+    "id": 16,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Si consideri il trasferimento di dati tra le entità di strato di collegamento A e B, nel verso da A a B, mediante un protocollo Stop&Wait. Sia 0.08 ms il tempo necessario per trasmettere una trama informativa da A a B, 0.01 ms il tempo necessario per trasmettere una trama di riscontro da B ad A e 5 µs il ritardo di propagazione unidirezionale sull’interfaccia. In assenza di ri-trasmissioni, il coefficiente di utilizzazione del collegamento nel verso da A a B è limitato superiormente da",
+    "opzioni": [
+      "a) 1",
+      "b) 0,8",
+      "c) 0,2"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Ogni ciclo comprende la trama, il riscontro e i ritardi di propagazione: con i valori indicati la trama dati occupa l'80% del ciclo."
+  },
+  {
+    "id": 17,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Il valore del time-out associato ad un segmento TCP",
+    "opzioni": [
+      "a) è calcolato secondo un algoritmo adattivo che tiene conto dei tempi di “risposta” della rete",
+      "b) è posto uguale al valore massimo del Round Trip Time misurato in Internet in un periodo abbastanza lungo (almeno un giorno).",
+      "c) è calcolato all’instaurazione della connessione TCP con criteri del tutto simili a quelli validi per connessioni di strato di collegamento che prevedano funzioni di rivelazione di errore e recupero con ritrasmissione."
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Il timeout TCP viene adattato alle misure dei tempi di andata e ritorno della rete, perché un valore fisso non sarebbe adatto a ritardi variabili."
+  },
+  {
+    "id": 18,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "La portata media di un protocollo ALOHA di tipo “slotted” è maggiore rispetto al protocollo ALOHA “puro” dato che si riduce l’intervallo di vulnerabilità nella emissione delle unità informative.",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Lo slotted ALOHA limita le trasmissioni all'inizio degli slot e dimezza l'intervallo vulnerabile rispetto all'ALOHA puro; questo aumenta, non riduce, la portata media."
+  },
+  {
+    "id": 19,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Si consideri un protocollo di strato di collegamento con finestra in emissione di larghezza 3 e con finestra in ricezione di larghezza 1. In seguito alla ricezione di una trama fuori sequenza, l’entità di destinazione:",
+    "opzioni": [
+      "a) la accetta e la rimette in sequenza solo se dispone di un buffer di capacità sufficiente a memorizzare le trame ricevute fuori sequenza.",
+      "b) accetta la trama e la rimette in sequenza solo se il numero di sequenza è contenuto nei limiti inferiore e superiore della finestra di emissione;",
+      "c) scarta la trama;"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Con finestra di ricezione pari a uno il ricevitore accetta solo la trama attesa; una trama fuori sequenza viene scartata e potra essere ritrasmessa."
+  },
+  {
+    "id": 20,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Si prenda in considerazione lo strato di trasporto di una rete a pacchetto. Come si può fronteggiare una situazione di sovraccarico della rete?",
+    "opzioni": [
+      "a) diminuendo la dimensione delle unità informative trasmesse, a parità di ritmo binario emesso.",
+      "b) diminuendo la dimensione della finestra di trasmissione;",
+      "c) diminuendo la dimensione della finestra di ricezione;"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Ridurre la finestra di ricezione limita quanti dati il mittente può avere senza riscontro, proteggendo le risorse del ricevitore e rallentando l'invio."
+  },
+  {
+    "id": 21,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Nell’ indirizzamento in Internet la maschera di sotto-rete:",
+    "opzioni": [
+      "a) serve ad assegnare ad un host il suo indirizzo IP",
+      "b) distingue tra indirizzi in forma binaria e in rappresentazione “dotted”",
+      "c) serve a rendere noto ad ogni sistema in che modo il suo indirizzo IP è suddiviso tra parte di rete e parte di host"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La maschera di sottorete definisce la divisione tra parte di rete e parte host dell'indirizzo IP; non assegna l'indirizzo e non cambia la sua notazione."
+  },
+  {
+    "id": 22,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In una LAN operante con protocollo “token bus” l’ordine attraverso cui le stazioni si scambiano il token deve coincidere con la loro disposizione sul mezzo.",
+    "opzioni": [
+      "a) vero.",
+      "b) falso."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Nel token bus l'ordine di passaggio del token è logico e può essere indipendente dalla posizione fisica delle stazioni sul bus."
+  },
+  {
+    "id": 23,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Si consideri un generico protocollo funzionante secondo la modalità a finestra scorrevole con modulo di numerazione 16. Sia W la dimensione comune della finestra in emissione e di quella in ricezione. Il valore massimo di W e':",
+    "opzioni": [
+      "a) 16;",
+      "b) 8;",
+      "c) 15;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Con numerazione modulo 16, finestre uguali non possono superare meta dello spazio dei numeri: così le trame nuove si distinguono da quelle vecchie o duplicate."
+  },
+  {
+    "id": 24,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In CSMA/CD, l’obiettivo di consentire a tutte le stazioni di rivelare una collisione a parità di lunghezza della MAC PDU e della capacità di trasferimento, impone",
+    "opzioni": [
+      "a) nessun limite",
+      "b) un limite inferiore al ritardo di propagazione massimo",
+      "c) un limite superiore al ritardo di propagazione massimo"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Per rilevare una collisione, una trama deve essere ancora in trasmissione quando può tornare l'eco della collisione; ciò impone un limite superiore al ritardo di propagazione."
+  },
+  {
+    "id": 25,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Un meccanismo di recupero di errore operante a strato 2 con ri-emissione selettiva, finestra di trasmissione pari a WT e finestra di ricezione pari a uno",
+    "opzioni": [
+      "a) può ricevere trame fuori sequenze se dispone di un adeguato buffer in ricezione (di dimensione pari almeno a WT)",
+      "b) può emettere un numero di trame pari a WT senza ricevere riscontri ma non può ricevere trame fuori sequenze",
+      "c) può emettere una sola trama senza ricevere riscontri ma può accettare trame fuori sequenza, poiché opera con ri- emissione selettiva"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "La finestra di ricezione unitaria consente di accettare solo la trama attesa: la ri-emissione selettiva non basta da sola a far accettare trame fuori sequenza."
+  },
+  {
+    "id": 26,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In un protocollo di strato 2, in cui la dimensione della unità informativa è fissa ed in cui la relazione tra N (SDU) e N (PDU) è di tipo uno a uno",
+    "opzioni": [
+      "a) la funzione di delimitazione di trama deve essere necessariamente effettuata sfruttando funzionalità di strato fisico (ad esempio violazione della codifica di sorgente)",
+      "b) si possono usare procedure di delimitazione di trama che usano opportuni delimitatori (flag) contenenti particolari sequenze di bit, unite alla tecnica del bit stuffing, anche se è necessario prevedere opportune funzionalità di gestione delle situazioni di fuori allineamento, dovute a possibili imitazioni dei flag all’interno della SDU",
+      "c) non si possono usare tecniche di delimitazione di trama che fanno uso del “bit stuffing”"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Flag e bit stuffing possono delimitare trame anche con relazione SDU-PDU uno a uno; occorrono procedure per recuperare l'allineamento se un flag viene imitato o perso."
+  },
+  {
+    "id": 27,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Nell’ambito del controllo di flusso realizzato dal protocollo TCP, un segmento di riscontro che riduce il valore del parametro denominato “Advertised Window” rispetto ai valori precedentemente indicati può indicare che un qualche router nel cammino di rete si trova in uno stato di congestione.",
+    "opzioni": [
+      "a) vero.",
+      "b) falso."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "L'Advertised Window è comunicata dal ricevitore e riflette lo spazio disponibile nei suoi buffer; la congestione di rete è gestita da un meccanismo distinto."
+  },
+  {
+    "id": 28,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Si consideri un Host A che trasferisce un file attraverso una connessione TCP ad un Host B. Se il numero di sequenza di un dato segmento emesso è m allora il numero di sequenza nel segmento successivo emesso da A è necessariamente  m+1.",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "I numeri di sequenza TCP contano i byte del flusso: il numero successivo dipende dalla quantita di dati trasmessa, non aumenta necessariamente di uno."
+  },
+  {
+    "id": 29,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Nel caso di accesso multiplo con allocazione dinamica, i protocolli MAC con collisione garantiscono una buona qualità di servizio in maniera indipendente dal ritardo di propagazione sul mezzo condiviso.",
+    "opzioni": [
+      "a) vero.",
+      "b) falso."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Nei protocolli con collisioni, il tempo necessario per rilevarle e recuperare dipende anche dal ritardo di propagazione; la qualità non è indipendente da esso."
+  },
+  {
+    "id": 30,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In Internet, un Host e un’applicazione su questo residente possono essere individuati con:",
+    "opzioni": [
+      "a) con il solo indirizzo IP",
+      "b) un indirizzo locale e un indirizzo IP, rispettivamente",
+      "c) un indirizzo IP e un numero di porta, rispettivamente"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "L'indirizzo IP identifica l'host raggiungibile, mentre il numero di porta individua l'applicazione o il servizio all'interno dell'host."
+  },
+  {
+    "id": 31,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "L’impiego del protocollo CSMA-CD offre un miglioramento delle prestazioni rispetto al protocollo CSMA in termini di:",
+    "opzioni": [
+      "a) utilizzazione del mezzo;",
+      "b) lunghezza massima del mezzo che può essere impiegato nella rete, pena il mancato funzionamento;",
+      "c) velocità di trasmissione massima consentita sul mezzo, pena il mancato funzionamento."
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "La collision detection permette di interrompere rapidamente una trasmissione in collisione, riducendo il tempo sprecato e migliorando l'utilizzazione rispetto a CSMA senza rilevazione."
+  },
+  {
+    "id": 32,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Con riferimento al protocollo TCP, quale tra questo insieme di funzioni gli è proprio:",
+    "opzioni": [
+      "a) instaurare, mantenere e abbattere connessioni di strato, effettuare l’indirizzamento di uno specifico host all’interno di una sotto-rete e di uno specifico utente all’interno di un host.",
+      "b) instaurare, mantenere e abbattere connessioni di strato, effettuare instradamento e indirizzamento di unita’ di dati;",
+      "c) instaurare, mantenere e abbattere connessioni di strato, effettuare controllo di errore e di flusso, ri- ordinare le unita’ di dati;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "TCP gestisce connessione, affidabilità, controllo di flusso e riordinamento dei byte; instradamento e indirizzamento degli host sono funzioni di IP."
+  },
+  {
+    "id": 33,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In una LAN tutte le 20 stazioni connesse ad un segmento S1 hanno sempre PDU da inviare e condividono equamente la portata media massima della LAN, che, in condizioni stazionarie, è 25 Mbit/s. Al posto di una delle stazioni si mette un bridge che collega S1 ad un altro segmento di LAN, S2, comprendente altre 5 stazioni (escluso il brigde). Se tutto il traffico generato in S2 è diretto a stazioni di S1, la portata media massima realizzata da ognuna delle cinque stazioni di S2 è",
+    "opzioni": [
+      "a) 25 Mbit/s",
+      "b) 250 kbit/s.",
+      "c) 1,25 Mbit/s"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Il bridge usa una parte della portata del segmento S1 per il traffico proveniente da S2; le cinque stazioni di S2 si dividono equamente quella quota."
+  },
+  {
+    "id": 34,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Per aumentare l’efficienza d’uso del mezzo in una LAN con un MAC operante con modalità ad accesso casuale ideale",
+    "opzioni": [
+      "a) è utile, a parità di altri parametri, aumentare la velocità di trasmissione del mezzo trasmissivo al fine di liberare al più presto il mezzo stesso",
+      "b) è utile, a parità di altri parametri, aumentare la dimensione delle unità informative, così da aumentare il tempo di trasmissione di una unità informativa",
+      "c) è utile, a parità di altri parametri, aumentare le dimensioni del mezzo trasmissivo al fine di distribuire le trasmissioni in uno spazio maggiore"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "A parità di bitrate, una PDU più lunga occupa il mezzo più a lungo rispetto all'intervallo di propagazione, riducendo il peso relativo dell'overhead di accesso."
+  },
+  {
+    "id": 35,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Un protocollo per il recupero di errore con ri-emissione non selettiva",
+    "opzioni": [
+      "a) nel caso di finestra di trasmissione pari a uno ha le stesse prestazioni di un protocollo stop and wait",
+      "b) ha una efficienza che migliora sempre al crescere della dimensione della finestra di trasmissione",
+      "c) in caso di perdita nulla e assenza di fuori-sequenza ha prestazioni diverse da quelle di un protocollo a ri-emissione selettiva"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Con finestra di trasmissione unitaria si può avere una sola trama non riscontrata, proprio come in Stop&Wait; non ci sono altre trame da ritrasmettere in blocco."
+  },
+  {
+    "id": 36,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "La portata media realizzabile in un mezzo multiaccesso mediante un dato protocollo MAC dipende",
+    "opzioni": [
+      "a) dalle sole procedure del protocollo MAC.",
+      "b) soltanto dal carico (numero di pacchetti offerti al secondo) generato dalle stazioni.",
+      "c) dal carico (numero di pacchetti offerti al secondo) generato dalle stazioni e dalle procedure del protocollo stesso."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La portata dipende sia dal carico offerto sia dalle regole MAC, che determinano contese, collisioni e tempo utile del mezzo."
+  },
+  {
+    "id": 37,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In un protocollo MAC ad accesso casuale applicato su un mezzo in cui il massimo ritardo di propagazione è uguale a 1 ms e in cui la capacità di trasferimento è fissata uguale a 1000 kbit/s, qual è la lunghezza minima L (in bit) di un pacchetto affinché si abbia un accesso con rendimento almeno uguale al 50%?",
+    "opzioni": [
+      "a) 2000 bit",
+      "b) 1000 bit",
+      "c) 10000 bit"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Per raggiungere un rendimento dato, il tempo di trasmissione della PDU deve essere sufficientemente grande rispetto ai ritardi di propagazione, che altrimenti pesano troppo sul ciclo."
+  },
+  {
+    "id": 38,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "I messaggi del protocollo ICMP vengono indirizzati da un router:",
+    "opzioni": [
+      "a) al router che lo precede nel cammino di rete per notificare a questo eventuali situazioni anomale;",
+      "b) al router che lo precede nel cammino di rete per specificare azioni da compiere nei confronti di eventuali situazioni anomale.",
+      "c) al sistema di origine per segnalare a questo eventuali situazioni anomale."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "ICMP segnala errori e condizioni del percorso al sistema sorgente, che può decidere come reagire; non è un comando diretto al router precedente."
+  },
+  {
+    "id": 39,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "L’operazione di segmentazione in IPv4 può essere effettuata:",
+    "opzioni": [
+      "a) dall’host di origine e da tutti i router attraversati",
+      "b) da tutti i router attraversati e dall’host di destinazione",
+      "c) solo dall’host di origine"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "In IPv4 i router possono frammentare un datagramma quando la MTU del collegamento successivo è insufficiente, salvo le condizioni che vietano la frammentazione."
+  },
+  {
+    "id": 40,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Il protocollo DNS (Domain Name System) offre un meccanismo per poter usare indirizzi di tipo mnemonico invece che indirizzi IP.",
+    "opzioni": [
+      "a) vero.",
+      "b) falso."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "DNS risolve i nomi mnemonici, come quelli dei siti, nei corrispondenti indirizzi IP necessari per raggiungere la destinazione."
+  },
+  {
+    "id": 41,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Le entità dello strato IP nel modello omonimo sono utenti di un servizio di strato che può essere solo senza connessione.",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "IP offre un servizio a datagrammi senza instaurazione di connessione: ogni pacchetto viene inoltrato indipendentemente dagli altri."
+  },
+  {
+    "id": 42,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In un sistema ad accesso multiplo CSMA si possono evitare collisioni ascoltando il canale per un tempo sufficientemente lungo.",
+    "opzioni": [
+      "a) vero.",
+      "b) falso."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Ascoltare il canale riduce le collisioni ma non le elimina: il ritardo di propagazione può far apparire libero il mezzo a due stazioni nello stesso momento."
+  },
+  {
+    "id": 43,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Un segmento di una LAN Ethernet viene diviso in due interponendo un sistema di interconnessione capace di inoltrare il traffico solo verso il segmento di destinazione. Paragonando questa situazione alla pre-esistente in cui si aveva un solo segmento (di pari dimensioni complessive), si può dire che",
+    "opzioni": [
+      "a) si ha un miglioramento in termini di efficienza che è funzione della quantità di traffico scambiata tra i due segmenti",
+      "b) si ha un peggioramento in termini di efficienza d’uso del mezzo dovuto al fatto che è necessario ri-trasmettere le unità informative sul secondo segmento",
+      "c) si ha sempre un miglioramento in termini di efficienza d’uso del mezzo a prescindere dalla relazioni di traffico tra i due segmenti"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "La separazione dei segmenti riduce la contesa per il traffico locale; il vantaggio dipende da quanto traffico deve attraversare il sistema di interconnessione."
+  },
+  {
+    "id": 44,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In un mezzo con accesso multiplo perfetto il valore massimo del coefficiente di utilizzazione del mezzo è uguale a 0,5, la lunghezza delle MAC PDU è 50 byte e il ritmo binario di trasmissione è 10 Mbit/s. Qual è il ritardo di propagazione massimo sul mezzo?",
+    "opzioni": [
+      "a) 40 s",
+      "b) 4 ms",
+      "c) 20 s"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Nel modello di accesso perfetto l'utilizzazione massima è determinata dal rapporto tra tempo di trasmissione della trama e ritardo di propagazione."
+  },
+  {
+    "id": 45,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In una LAN, che opera con il protocollo MAC CSMA/CD, la capacità di trasferimento e la lunghezza del mezzo sono uguali a 10 Mbit/s e 0,5 km rispettivamente. Tenendo conto che la velocità di propagazione del mezzo è di 200000 km/s e sapendo che la LAN non comprende ripetitori, qual e’ la lunghezza minima di una trama MAC?",
+    "opzioni": [
+      "a) 500 bit",
+      "b) 50 bit",
+      "c) 20 bit"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "CSMA/CD richiede che la trasmissione duri almeno quanto il tempo necessario a rilevare una collisione lungo il mezzo; la lunghezza minima dipende da bitrate e propagazione di andata e ritorno."
+  },
+  {
+    "id": 46,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Un router IP che dispone di tre interfacce fisiche e’ caratterizzato da:",
+    "opzioni": [
+      "a) tre indirizzi IP e un unico indirizzo fisico locale.",
+      "b) un unico indirizzo IP e tre indirizzi fisici locali;",
+      "c) tre indirizzi IP e tre indirizzi fisici locali;"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Ogni interfaccia del router appartiene a un collegamento diverso e ha il proprio indirizzo IP e il proprio indirizzo fisico locale."
+  },
+  {
+    "id": 47,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "L’instradamento “diretto” effettuato da un router IP prevede il coinvolgimento di un protocollo di tipo ARP (Address Resolution Protocol).",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Per inviare un datagramma direttamente sulla rete locale, il router deve conoscere l'indirizzo fisico del destinatario; ARP risolve l'indirizzo IP nel MAC locale."
+  },
+  {
+    "id": 48,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Cosa accade se un Host di destinazione connesso a Internet non riceve un frammento di un datagramma IP che ha subito segmentazione in un router a monte?",
+    "opzioni": [
+      "a) non attuerà nessuna azione a strato IP verso l’host di origine",
+      "b) richiede al router a monte la ritrasmissione del frammento mancante",
+      "c) richiede all’Host di origine la ritrasmissione del frammento mancante"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "IP non richiede la ritrasmissione dei singoli frammenti: se non arriva un frammento, il datagramma non può essere ricomposto e il livello IP non chiede il recupero."
+  },
+  {
+    "id": 49,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Il protocollo ARP (Address Resolution Protocol) per la traduzione di indirizzi IP in indirizzi fisici locali si colloca:",
+    "opzioni": [
+      "a) a livello di strato fisico.",
+      "b) è logicamente posto sotto al protocollo IP dato che offre un servizio di strato a quest’ultimo.",
+      "c) a livello di strato applicativo dato che utilizza il servizio offerto dai protocolli TCP/IP;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "ARP fornisce a IP l'indirizzo fisico necessario sul collegamento locale, quindi opera logicamente sotto IP e sopra il livello fisico."
+  },
+  {
+    "id": 50,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In una rete per dati, il controllo di flusso operato con meccanismi a finestra ha il compito di assicurare che:",
+    "opzioni": [
+      "a) venga mantenuto sempre costante il ritmo binario relativo al flusso di dati trasferimento tra emittente e ricevente.",
+      "b) non si verifichino perdite di informazione a causa della saturazione delle risorse di memorizzazione delle entità riceventi;",
+      "c) i ritardi di trasferimento tra emittente e ricevente rimangano opportunamente limitati;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Il controllo di flusso a finestra limita i dati non ancora riscontrati, evitando che il mittente saturi i buffer del ricevitore."
+  },
+  {
+    "id": 51,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In un modello di accesso multiplo perfetto si può aumentare il valore massimo della portata media:",
+    "opzioni": [
+      "a) rendendo uguali il ritardo di propagazione e il tempo di trasmissione.",
+      "b) aumentando il rapporto ritardo di propagazione/tempo di trasmissione;",
+      "c) diminuendo il rapporto ritardo di propagazione/tempo di trasmissione;"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Riducendo il rapporto tra ritardo di propagazione e tempo di trasmissione, una quota maggiore del ciclo è dedicata ai dati e la portata massima aumenta."
+  },
+  {
+    "id": 52,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Il protocollo IP è in grado di rivelare errori di trasmissione nel campo \"Header\" di un datagramma IP ?",
+    "opzioni": [
+      "a) no, in nessun caso: attua il principio del best effort e quindi non si preoccupa di eventuali errori",
+      "b) si, ma solo se il datagramma IP sta trasportando un segmento TCP; in tal caso si può usare il campo \"checksum\" compreso nel header del protocollo TCP, che essendo incapsulato nel datagramma IP può essere sfruttato a tal fine anche da IP stesso",
+      "c) si: in caso di errori rivelati nell’intestazione scarta il datagramma"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "IPv4 verifica l'intestazione con il checksum: se rileva un errore nei campi di header, il router scarta il datagramma invece di inoltrarlo."
+  },
+  {
+    "id": 53,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In una LAN tutte le 20 stazioni connesse ad un segmento S1 hanno sempre PDU da inviare e condividono equamente la portata media massima della LAN, che, in condizioni stazionarie, è 100 Mbit/s. Al posto di una delle stazioni si mette un bridge che collega S1 ad un altro segmento di LAN, S2, comprendente altre 10 stazioni (escluso il brigde). Se tutto il traffico generato in S2 è diretto a stazioni di S1, la portata media massima realizzabile da ognuna delle dieci stazioni di S2 è",
+    "opzioni": [
+      "a) 500 kbit/s.",
+      "b) 100 Mbit/s",
+      "c) 5 Mbit/s"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Le dieci stazioni di S2 condividono la portata attribuita al bridge sul segmento S1; ciascuna riceve quindi una frazione uguale di quella capacità."
+  },
+  {
+    "id": 54,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In un mezzo multiaccesso con accesso multiplo perfetto il ritardo di propagazione massimo è 0,1 ms, la lunghezza delle MAC PDU è 1024 byte e il ritmo binario di trasmissione è 100 Mbit/s. Il valore massimo del coefficiente di utilizzazione del mezzo multi-accesso è",
+    "opzioni": [
+      "a) dipendente dal carico (numero di MAC PDU per unità di tempo) offerto al mezzo multi-accesso.",
+      "b) 0,45.",
+      "c) 1."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Il valore massimo di utilizzazione dipende dal rapporto fra ritardo di propagazione e tempo di trasmissione della PDU, non dal carico offerto."
+  },
+  {
+    "id": 55,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In un protocollo MAC ideale applicato su un mezzo in cui il massimo ritardo di propagazione è uguale a 5 ms e in cui la capacità di trasferimento è fissata uguale a 5000 kbit/s, qual è la lunghezza minima L (in bit) di un pacchetto affinché si abbia un accesso con rendimento almeno uguale al 50%?",
+    "opzioni": [
+      "a) 10000 bit",
+      "b) 2500 bit",
+      "c) 25000 bit"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Il rendimento aumenta quando il tempo di trasmissione del pacchetto è grande rispetto al ritardo di propagazione; il dimensionamento minimo dipende da entrambi."
+  },
+  {
+    "id": 56,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Qual’è lo scopo dell’operazione di frammentazione dei datagrammi effettuata dai router IP.",
+    "opzioni": [
+      "a) adattare i datagrammi al formato delle unità di dati delle sotto-reti a cui i router sono fisicamente connessi.",
+      "b) suddividere i datagrammi in unità di dati più piccole al fine di evitare, in caso di errore, la ristrasmissione dell’intero datagramma originario; viene in questo modo ritrasmesso solo il frammento errato.",
+      "c) suddividere i datagrammi in unità di dati più piccole al fine di accelerare la loro trasmissione attraverso la rete."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "La frammentazione consente di adattare un datagramma IP alla MTU più piccola del collegamento successivo, suddividendolo in frammenti trasportabili."
+  },
+  {
+    "id": 57,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "L’operazione di sincronizzazione nell’instaurazione di una connessione TCP:",
+    "opzioni": [
+      "a) consente alle due entità TCP di scambiarsi i loro Initial Sequence Number",
+      "b) permette di ottenere eguaglianza fra gli Initial Sequence Number",
+      "c) allinea temporalmente gli orologi presenti nelle due entità"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Nel three-way handshake le entita TCP si scambiano i rispettivi ISN per sincronizzare i numeri di sequenza; non sincronizzano gli orologi."
+  },
+  {
+    "id": 58,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In quali dei seguenti protocolli sono implementati meccanismi di numerazione dei byte, di riscontro e di associazione di temporizzatori alle unità di dati?",
+    "opzioni": [
+      "a) in tutti i protocolli dello strato di trasporto (UDP e TCP);",
+      "b) in IP e TCP;",
+      "c) nel TCP."
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "TCP numera i byte, invia riscontri e usa timer per rilevare perdite; UDP non implementa queste funzioni di recupero."
+  },
+  {
+    "id": 59,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Nell'intestazione dei segmenti TCP e' obbligatorio che sia presente:",
+    "opzioni": [
+      "a) un campo per la numerazione dei frammenti di segmento;",
+      "b) un campo per l'indirizzamento dell'host di destinazione;",
+      "c) un campo per la numerazione dei segmenti e dei riscontri."
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "TCP usa numeri di sequenza e di riscontro per ordinare il flusso di byte e indicare al mittente quale dato è atteso."
+  },
+  {
+    "id": 60,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Con riferimento a una procedura di recupero d’errore basata su un meccanismo a finestra scorrevole, nell'ipotesi che l'entità emittente operi in condizioni di pieno carico, si possono ottenere condizioni di emissione senza soluzione di continuità:",
+    "opzioni": [
+      "a) assumendo uguali larghezze di finestra in emissione e in ricezione.",
+      "b) assumendo una opportuna larghezza di finestra in emissione;",
+      "c) assumendo una opportuna larghezza di finestra in ricezione per qualunque larghezza di finestra in emissione;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Per inviare senza pause serve una finestra di trasmissione abbastanza ampia da coprire i dati in volo durante il tempo di andata e ritorno."
+  },
+  {
+    "id": 61,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Un host invia un datagramma usando un instradamento diretto",
+    "opzioni": [
+      "a) se non trova la Net_ID di destinazione nella sua tabella di instradamento",
+      "b) se è connesso alla stessa sotto-rete fisica di destinazione, a prescindere dalla indicazioni date dalla maschera di sotto-rete e dalla Net_ID dell’indirizzo di destinazione",
+      "c) se la maschera di sotto-rete determina una Net_ID di destinazione coincidente con quella della rete logica cui appartiene l’host"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "L'instradamento è diretto quando la maschera indica che la destinazione appartiene alla stessa rete logica dell'host."
+  },
+  {
+    "id": 62,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In un datagramma IP, il campo fragment offset",
+    "opzioni": [
+      "a) identifica la posizione dei dati contenuti in un frammento all'interno del datagramma originario",
+      "b) indica se un datagramma può essere frammentato o meno",
+      "c) non è attualmente usato"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Il Fragment Offset indica dove collocare i dati del frammento rispetto all'inizio del datagramma originale, in unità di otto byte."
+  },
+  {
+    "id": 63,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "L’elemento chiave per evitare il reiterarsi di collisioni in un accesso multiplo casuale è",
+    "opzioni": [
+      "a) l’aggiunta di un campo di rivelazione di errore nelle MAC PDU.",
+      "b) la possibilità di ascoltare il mezzo multiaccesso per verificare la presenza di trasmissioni in corso prima di iniziare una nuova trasmissione.",
+      "c) la casualizzazione della durata dell’intervallo di tempo di attesa prima di tentare la nuova emissione (back-off)."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Il back-off casuale varia il tempo prima di un nuovo tentativo: le stazioni non ritentano tutte insieme e diminuisce la probabilità di collisioni ripetute."
+  },
+  {
+    "id": 64,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In una LAN che opera in accordo al protocollo MAC CSMA/CD, la capacità di trasferimento e la lunghezza del mezzo sono uguali a 100 Mbit/s e 0,7 km rispettivamente. Tenendo conto che la velocità di propagazione del mezzo è di 200000 km/s e sapendo che la LAN non comprende ripetitori, e trascurando il tempo di rivelazione della collisione, qual e’ la lunghezza minima di una trama MAC per consentire l’applicazione significativa della procedura CD?",
+    "opzioni": [
+      "a) 140 bit",
+      "b) 70 bit",
+      "c) 700 bit"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Una trama deve restare in trasmissione almeno per il tempo di andata e ritorno del segnale di collisione; da questo si ricava la lunghezza minima in bit."
+  },
+  {
+    "id": 65,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Una rete logica con topologia ad anello può essere realizzata mediante una rete fisica con topologia a bus.",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Una rete fisica a bus può implementare un anello logico: il token viene trasferito secondo una sequenza stabilita tra le stazioni."
+  },
+  {
+    "id": 66,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Un entità TCP A apre la procedura di instaurazione di una connessione con un Initial Sequence Number (ISN)=15028; la controparte B replica con un ISN=274; quali sono i contenuti dei due campi Sequence Number (SN) e Acknowledgment Number (AN) in tale segmento di replica?",
+    "opzioni": [
+      "a) SN=274 e AN=15029",
+      "b) SN=274 e AN=15028",
+      "c) SN=275 e AN=15029"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Nel SYN+ACK, B mantiene il proprio ISN come numero di sequenza e conferma quello di A aggiungendo uno, perché il SYN consuma un numero di sequenza."
+  },
+  {
+    "id": 67,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In un protocollo slotted ALOHA l’intervallo di vulnerabilità",
+    "opzioni": [
+      "a) è inversamente proporzionale al tempo di trasmissione di una MAC-PDU",
+      "b) è uguale al tempo di trasmissione di una MAC-PDU",
+      "c) è uguale al doppio del tempo di trasmissione di una MAC-PDU"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Nello slotted ALOHA le trasmissioni iniziano solo ai confini degli slot, quindi l'intervallo vulnerabile e pari alla durata di una PDU."
+  },
+  {
+    "id": 68,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Si consideri la modalità di indirizzamento tradizionale del protocollo IP. Nella tabella di routing del router R2 relativa alla rete riportata in figura, la casella mancante dovrebbe contenere: 20.0.0.5 20.0.0.6 30.0.0.6 40.0.0.7 30.0.0.7 Rete 10.0.0.0 Rete 20.0.0.0 Rete 30.0.0.0 Rete 40.0.0.0R1 R2 R3 10.0.0.5 20.0.0.0 30.0.0.0 10.0.0.0 40.0.0.0 Instradamento diretto Instradamento diretto 30.0.0.7 destination Net_Id next router Tabella d’instradamento di R2",
+    "opzioni": [
+      "a) 20.0.0.5",
+      "b) instradamento diretto",
+      "c) 20.0.0.6"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Una voce di routing indica la consegna diretta se la rete di destinazione è collegata al router; altrimenti indica il prossimo router da raggiungere."
+  },
+  {
+    "id": 69,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Lo scopo dell’algoritmo di subentro in uno schema di accesso multiplo casuale e':",
+    "opzioni": [
+      "a) rendere casuale l'istante di riemissione delle MAC-PDU che hanno subito collisione;",
+      "b) verificare che il canale sia libero al momento della emissione di una MAC-PDU.",
+      "c) evitare completamente successive collisioni per le MAC-PDU che hanno già subito un evento di collisione;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Il back-off casuale stabilisce quando ritentare dopo una collisione e riduce la probabilità che le stesse stazioni collidano di nuovo insieme."
+  },
+  {
+    "id": 70,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Un router R rilancia un datagramma IP proveniente da un host A ad un host B, tramite una LAN Ethernet; l’unità dati di strato MAC che trasporta tale datagramma  ha come indirizzi MAC di origine e destinazione",
+    "opzioni": [
+      "a) origine=indirizzo MAC dell’interfaccia di R affacciata verso l’host B; destinazione=indirizzo broadcast",
+      "b) origine=indirizzo MAC di host A; destinazione=indirizzo MAC di host B",
+      "c) origine=indirizzo MAC dell’interfaccia di R affacciata verso l’host B; destinazione=indirizzo MAC dell’interfaccia di host B"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Su ogni collegamento Ethernet il router crea una nuova trama: in questo tratto il mittente MAC è la sua interfaccia verso B e il destinatario è l'interfaccia MAC di B."
+  },
+  {
+    "id": 71,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "L’instradamento indiretto in IP",
+    "opzioni": [
+      "a) richiede l’uso di protocolli ARP solo nelle reti logiche di origine e di destinazione",
+      "b) è attuato mediante una concatenazione di instradamenti diretti",
+      "c) si chiama così perché si applica quando non si può passare attraverso un router e bisogna dedurre la posizione dell’host di destinazione in modo indiretto (ovvero non usando i router intermedi)"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "L'instradamento indiretto raggiunge reti remote concatenando instradamenti diretti attraverso router; ARP risolve il prossimo salto sul collegamento locale."
+  },
+  {
+    "id": 72,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "La funzionalità denominata Collision Detection (CD), nell’ambito di un protocollo di tipo CSMA,",
+    "opzioni": [
+      "a) può essere introdotta a patto che l’hardware delle stazioni permetta la contemporanea trasmissione e ricezione sul mezzo multi-accesso.",
+      "b) si può usare solo se le MAC PDU sono più lunghe di 64 byte, indipendentemente dalla capacità di trasmissione e dalla lunghezza fisica del mezzo di trasmissione.",
+      "c) è sempre utilizzabile, indipendentemente dalle capacità dell’hardware delle stazioni."
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "La collision detection richiede hardware in grado di rilevare il segnale sul mezzo mentre la stazione sta trasmettendo."
+  },
+  {
+    "id": 73,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "La massima portata media di un protocollo MAC può essere resa prossima alla capacità di trasferimento del mezzo",
+    "opzioni": [
+      "a) se il tempo di trasmissione di una MAC PDU è sufficientemente piccolo rispetto al ritardo di propagazione",
+      "b) se il ritardo di propagazione è di valore paragonabile al tempo di trasmissione di una MAC PDU",
+      "c) se il tempo di trasmissione di una MAC PDU è sufficientemente grande rispetto al ritardo di propagazione"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La portata si avvicina al bitrate quando la trasmissione di una PDU dura molto più del ritardo di propagazione, così l'overhead pesa meno."
+  },
+  {
+    "id": 74,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Con riferimento a un protocollo di strato di collegamento, adottando un campo per la numerazione delle trame di lunghezza uguale a 2 cifre binarie si può impiegare una finestra di trasmissione di larghezza uguale a 4 trame.",
+    "opzioni": [
+      "a) vero.",
+      "b) falso."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Con modulo 4 una finestra di trasmissione di quattro trame non lascia numeri liberi per distinguere una trama nuova da una ritrasmissione ambigua."
+  },
+  {
+    "id": 75,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Nel protocollo TCP l’Acknowledgement Number 1000 significa che si è verificata una ricezione corretta:",
+    "opzioni": [
+      "a) fino all’ottetto di numero d’ordine 1000",
+      "b) fino al 1000-esimo segmento emesso",
+      "c) fino all’ottetto di numero d’ordine 999"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Un ACK TCP indica il prossimo byte atteso: ACK 1000 conferma tutti i byte fino al 999, non il millesimo segmento."
+  },
+  {
+    "id": 76,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "La massima portata media di un protocollo MAC può essere resa prossima alla capacità di trasferimento del mezzo",
+    "opzioni": [
+      "a) se il ritardo di propagazione è sufficientemente piccolo rispetto al tempo di trasmissione di una MAC PDU",
+      "b) se il ritardo di propagazione è sufficientemente grande rispetto al tempo di trasmissione di una MAC PDU",
+      "c) se il ritardo di propagazione è di valore paragonabile al tempo di trasmissione di una MAC PDU"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Quando il ritardo di propagazione è piccolo rispetto al tempo di trasmissione, si riduce il tempo non produttivo e la portata può avvicinarsi alla capacità del mezzo."
+  },
+  {
+    "id": 77,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Le procedure di persistenza utilizzate in una LAN CSMA-CD differiscono nella modalità attraverso cui viene determinato l’istante in cui ri-emettere una trama qualora si trovi il canale occupato. Tale differenziazione riesce a:",
+    "opzioni": [
+      "a) aumentare la probabilità di successo in funzione del carico della LAN;",
+      "b) evitare completamente gli eventi di collisione."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Le diverse procedure di persistenza scelgono in modo diverso quando trasmettere se il mezzo e occupato, adattando la probabilità di successo al carico ma senza eliminare le collisioni."
+  },
+  {
+    "id": 78,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Un aumento del carico offerto ad una rete operante con protocollo di accesso multiplo di tipo ALOHA porta necessariamente ad un aumento della portata media della rete stessa.",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Aumentare il carico non aumenta sempre la portata: oltre un certo punto le collisioni e i tentativi ripetuti riducono il traffico consegnato con successo."
+  },
+  {
+    "id": 79,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Un protocollo ARP che chiede di risolvere un indirizzo IP in un indirizzo MAC appartenente ad un host A, in una LAN Ethernet",
+    "opzioni": [
+      "a) invia una unità di dati di strato MAC che ha come indirizzo MAC di destinazione quello dell’host A di cui vuole risolvere l’indirizzo",
+      "b) invia una unità di dati di strato MAC che ha come indirizzo MAC di origine quello dell’host A di cui vuole risolvere l’indirizzo",
+      "c) invia una unità di dati di strato MAC che ha come indirizzo MAC di destinazione un indirizzo broadcast"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "La richiesta ARP non conosce ancora il MAC richiesto, quindi viene inviata in broadcast affinché l'host con quell'indirizzo IP possa rispondere."
+  },
+  {
+    "id": 80,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Un host A invia un datagramma IP ad un host B attraversando due router intermedi R1 e R2; assumendo che R1 e R2 siano connessi tra loro tramite una LAN Ethernet, nel tratto che va da R1 a R2 l’unità dati di strato MAC ha come indirizzi MAC di origine e destinazione",
+    "opzioni": [
+      "a) origine=indirizzo MAC di host A; destinazione=indirizzo MAC di host B",
+      "b) origine=indirizzo MAC dell’interfaccia di R1 affacciata verso R2; destinazione=indirizzo MAC di host B",
+      "c) origine=indirizzo MAC dell’interfaccia di R1 affacciata verso R2; destinazione=indirizzo MAC dell’interfaccia di R2 affacciata verso R1"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Tra R1 e R2 la trama Ethernet ha come sorgente l'interfaccia di R1 sul collegamento e come destinazione l'interfaccia di R2 su quel collegamento."
+  },
+  {
+    "id": 81,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Con riferimento ad un protocollo di strato di collegamento, la prima operazione svolta dal ricevitore appena delimitata una trama consiste nel",
+    "opzioni": [
+      "a) consegnare il contenuto informativo della trama all’utente del servizio di strato di collegamento.",
+      "b) verificare la correttezza della trama ricevuta, utilizzando il campo di controllo di errore.",
+      "c) verificare se il numero di sequenza rientri nella finestra in ricezione, in modo da rivelare eventuali fuori sequenza."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Prima di usare il contenuto o il numero di sequenza, il ricevitore controlla il campo di rilevazione d'errore per scartare trame corrotte."
+  },
+  {
+    "id": 82,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In una rete locale Ethernet",
+    "opzioni": [
+      "a) non è imposto nessun limite",
+      "b) è imposto un limite inferiore alla lunghezza della MAC PDU",
+      "c) è imposto un limite superiore alla lunghezza della MAC PDU"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "Ethernet definisce limiti sia minimi sia massimi per la dimensione delle trame; l'assenza di un limite non descrive lo standard."
+  },
+  {
+    "id": 83,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Le funzioni di “cache” svolte dai name server del sistema DNS servono a:",
+    "opzioni": [
+      "a) memorizzare temporaneamente la risoluzione di un indirizzo mnemonico in un indirizzo IP;",
+      "b) memorizzare temporaneamente gli indirizzi fisici locali corrispondenti ai name server interrogati più frequentemente.",
+      "c) memorizzare l’indirizzo IP di un name server a cui fare sempre riferimento nel caso in cui non si é in grado di risolvere un indirizzo mnemonico in numerico;"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "La cache DNS conserva temporaneamente le risposte nome-indirizzo gia ottenute, così richieste successive possono essere risolte più rapidamente."
+  },
+  {
+    "id": 84,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In un protocollo ALOHA puro l’intervallo di vulnerabilità",
+    "opzioni": [
+      "a) è inversamente proporzionale al tempo di trasmissione di una MAC-PDU",
+      "b) è uguale al tempo di trasmissione di una MAC-PDU",
+      "c) è uguale al doppio del tempo di trasmissione di una MAC-PDU"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "In ALOHA puro una trasmissione può collidere con altre iniziate fino a un tempo PDU prima o dopo: l'intervallo vulnerabile dura quindi due PDU."
+  },
+  {
+    "id": 85,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Nella procedura MAC di tipo CSMA/CD l’obiettivo di consentire a tutte le stazioni di rivelare una collisione a parità di lunghezza della MAC PDU e della capacità di trasferimento, impone",
+    "opzioni": [
+      "a) un limite inferiore al ritardo di propagazione massimo",
+      "b) nessun limite",
+      "c) un limite superiore al ritardo di propagazione massimo"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Tutte le stazioni devono rilevare una collisione mentre trasmettono; per questo il ritardo di propagazione massimo deve restare sotto un limite."
+  },
+  {
+    "id": 86,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In una rete IP, la variabilità dei ritardi di trasferimento andata-ritorno (Round Trip Time) dei pacchetti IP è dovuta all'aleatorietà insita nell'attraversamento di ogni nodo interessato dal trasferimento.",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "L'accodamento e il carico variabile nei nodi introducono ritardi diversi a ogni attraversamento, facendo variare il Round Trip Time."
+  },
+  {
+    "id": 87,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Con riferimento ad una procedura di controllo d'errore selettiva il limite inferiore della finestra di ricezione viene incrementato anche in corrispondenza della ricezione di un'unita' di dati corretta ma fuori sequenza purché nei limiti della finestra di ricezione.",
+    "opzioni": [
+      "a) falso.",
+      "b) vero."
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "In selective repeat una trama fuori sequenza corretta può essere memorizzata, ma la base della finestra avanza solo quando arriva la trama attesa."
+  },
+  {
+    "id": 88,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Il campo “window” di un segmento TCP",
+    "opzioni": [
+      "a) serve a comunicare a chi riceve il segmento quanti bytes può inviare senza riscontro; questa informazione può cambiare dinamicamente anche durante la stessa connessione",
+      "b) è una informazione comunicata dai router al mittente per controllare la congestione in rete (quando la congestione aumenta, i router comunicano in questo campo il massimo numero di segmenti che l’entità mittente può emettere)",
+      "c) serve a comunicare a chi riceve il segmento quanti bytes può inviare senza riscontro; questa informazione viene comunicata all’atto dell’instaurazione della connessione; può quindi essere diversa connessione per connessione, ma non si può cambiare durante la stessa connessione"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Il campo TCP Window pubblicizza dinamicamente quanti byte il ricevitore può accettare oltre i dati gia ricevuti: non è un valore fisso ne un comando dei router."
+  },
+  {
+    "id": 89,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In una tabella di intradamento IP",
+    "opzioni": [
+      "a) è riportato l’indirizzo IP dell’interfaccia raggiungibile del prossimo router lungo il cammino che porta a destinazione",
+      "b) è riportato l’indirizzo MAC dell’interfaccia raggiungibile del prossimo router lungo il cammino che porta a destinazione",
+      "c) se si usa una modalità di indirizzamento classless, è riportato l’indirizzo IP di destinazione, poiché tale modalità non consente di individuare la divisione tra Host_ID e Net_ID di un indirizzo"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "La tabella di routing identifica la rete di destinazione e l'indirizzo IP del prossimo router; la risoluzione del suo indirizzo MAC avviene separatamente."
+  },
+  {
+    "id": 90,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In una procedura di recupero d’errore X.25 si adotta un modulo di numerazione uguale a 8. Si ipotizza che una delle due entità (B) utilizzi una finestra in ricezione di larghezza unitaria. Come reagisce B ricevendo da A una PDU riconosciuta non corretta?",
+    "opzioni": [
+      "a) memorizza la PDU nel proprio buffer in attesa di ricevere le successive PDU, per verificare la completezza della sequenza.",
+      "b) scarta la PDU e invia un riscontro che richiede la ri-trasmissione della PDU, solo se è la prima volta che riceve quella PDU.",
+      "c) si limita a scartare la PDU."
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Con finestra di ricezione unitaria una PDU corrotta non può essere accettata: viene scartata e dovra essere ritrasmessa secondo il protocollo."
+  },
+  {
+    "id": 91,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "La sincronizzazione di cui si parla nell’instaurazione di una connessione TCP:",
+    "opzioni": [
+      "a) permette di ottenere eguaglianza fra gli Initial Sequence Number",
+      "b) allinea temporalmente gli orologi presenti nelle due entità",
+      "c) consente alle due entità TCP di scambiarsi i loro Initial Sequence Number"
+    ],
+    "corrette": [
+      0
+    ],
+    "spiegazione": "La sincronizzazione TCP scambia gli ISN delle due entita; non rende uguali i numeri scelti e non sincronizza gli orologi."
+  },
+  {
+    "id": 92,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Si consideri un Router IP che interconnette due reti in area locale (R1 e R2) alle quali sono connessi diversi host. In questo caso, un protocollo di tipo ARP (Address Resolution Protocol):",
+    "opzioni": [
+      "a) è presente solo nel router e serve a tradurre gli indirizzi di rete locale R1 e R2 in indirizzi IP;",
+      "b) è presente solo negli host e serve a tradurre indirizzi di rete locale R1 in indirizzi di rete locale R2 e viceversa;",
+      "c) è presente sia negli host che nel router e serve a tradurre indirizzi IP in indirizzi di rete locale R1 e R2."
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Host e router usano ARP su ciascuna rete locale per associare l'IP del prossimo salto al corrispondente indirizzo fisico."
+  },
+  {
+    "id": 93,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Nella procedura MAC di tipo CSMA/CD l’obiettivo di consentire a tutte le stazioni di rivelare una collisione a parità di lunghezza della MAC PDU e di ritardo massimo di propagazione in un dominio di collisione, impone",
+    "opzioni": [
+      "a) un limite inferiore alla capacità di trasferimento del mezzo",
+      "b) nessun limite alla capacità di trasferimento del mezzo",
+      "c) un limite superiore alla capacità di trasferimento del mezzo"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "A ritardo massimo fissato, una velocita di trasmissione troppo elevata accorcia la trama sotto il tempo di rilevazione della collisione; CSMA/CD impone quindi un limite superiore al bitrate."
+  },
+  {
+    "id": 94,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Quanti indirizzi IP sono associati ad un generico sistema in Internet?",
+    "opzioni": [
+      "a) una coppia di indirizzi per ogni interfaccia di rete a cui l’elemento è connesso",
+      "b) un unico indirizzo",
+      "c) tanti indirizzi quante sono le interfacce di rete a cui l'elemento è connesso"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "Gli indirizzi IP sono associati alle interfacce: un sistema con più interfacce può avere più indirizzi, non uno solo per l'intero elemento."
+  },
+  {
+    "id": 95,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "In una connessione TCP, il tempo limite (Time-Out) oltre al quale vengono ritrasmessi segmenti TCP non riscontrati:",
+    "opzioni": [
+      "a) e’ regolato in modo adattativo per tenere conto della variabilità dei ritardi di trasferimento andata- ritorno.",
+      "b) è sempre costante e viene stabilito al momento dell’inizializzazione della connessione TCP;",
+      "c) è sempre costante ed e’ stabilito a priori nelle specifiche del protocollo stesso;"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Il timeout TCP si adatta alle variazioni misurate del tempo di andata e ritorno, per evitare sia ritrasmissioni premature sia attese eccessive."
+  },
+  {
+    "id": 96,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Il protocollo di accesso multiplo CSMA/CD prevede che la dimensione di una MAC-PDU:",
+    "opzioni": [
+      "a) possa essere di valore qualsiasi;",
+      "b) non sia inferiore ad una dato valore.",
+      "c) sia costante;"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La dimensione minima della trama in CSMA/CD assicura che la trasmissione non termini prima che una collisione possa essere rilevata."
+  },
+  {
+    "id": 97,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Per limitare il reiterarsi di collisioni in un accesso multiplo casuale è opportuno",
+    "opzioni": [
+      "a) aggiungere una funzionalità di rivelazione di errore nelle MAC PDU",
+      "b) aggiungere una funzionalità di correzione di errore nelle MAC PDU",
+      "c) rendere casuale la durata dell’intervallo di tempo di attesa prima di tentare la nuova emissione"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Randomizzare l'attesa dopo una collisione evita che le stazioni ripetano subito insieme lo stesso tentativo."
+  },
+  {
+    "id": 98,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Si consideri un‘entità TCP che inoltra all’entità di destinazione quattro segmenti ognuno dei quali ha dimensione uguale a 100 byte. Il primo di questi quattro segmenti ha numero di sequenza uguale a 15. Qual è il numero di sequenza di un eventuale quinto segmento inviato sempre dalla stessa entità?",
+    "opzioni": [
+      "a) 5",
+      "b) 20",
+      "c) 415"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "TCP numera i byte: dopo quattro segmenti da 100 byte a partire dal numero 15, il successivo inizia dal numero 415."
+  },
+  {
+    "id": 99,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "La gerarchizzazione dello schema di indirizzamento in Internet è in primo luogo finalizzata:",
+    "opzioni": [
+      "a) al miglioramento delle prestazioni di portata",
+      "b) alla semplificazione delle operazioni di instradamento",
+      "c) all’aumento della dimensione dello spazio di indirizzamento"
+    ],
+    "corrette": [
+      1
+    ],
+    "spiegazione": "La gerarchia degli indirizzi IP permette di aggregare reti e mantenere tabelle di routing più compatte, semplificando l'instradamento."
+  },
+  {
+    "id": 100,
+    "tipo": "singola",
+    "materia": "internet",
+    "domanda": "Con riferimento all'instradamento indiretto realizzato nella rete Internet, la tabella di instradamento di un router IP:",
+    "opzioni": [
+      "a) contiene l'indicazione dell'insieme di router che costituiscono il cammino verso la sotto-rete a cui e' destinato il pacchetto;",
+      "b) contiene l'indicazione del router finale del cammino verso la sotto-rete a cui è destinato il pacchetto.",
+      "c) contiene l'indicazione del prossimo router verso la sotto-rete a cui e' destinato il pacchetto;"
+    ],
+    "corrette": [
+      2
+    ],
+    "spiegazione": "Il router inoltra il datagramma al prossimo router indicato dalla voce di routing; ogni router decide il salto successivo, non l'intero percorso."
+  }
+]

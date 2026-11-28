@@ -1,7 +1,7 @@
 {
-  "name": "Domande Reti — Quiz universitario",
-  "short_name": "Domande Reti",
-  "description": "Ripasso e simulazione d'esame per il corso di Reti.",
+  "name": "Quiz BLE",
+  "short_name": "Quiz BLE",
+  "description": "Ripasso e simulazione d'esame per Reti e Fondamenti di Internet.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

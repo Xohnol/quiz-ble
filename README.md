@@ -1,10 +1,16 @@
-# Domande Reti — guida all'uso
+# Quiz BLE — guida all'uso
 
 Questa guida spiega come esercitarsi con il quiz e consultare i risultati.
 
 ## Scegliere una modalità
 
-All'apertura puoi scegliere tra:
+All'apertura scegli prima la materia:
+
+- **Reti**
+- **Fondamenti di Internet**
+- **Esame finale**: 10 domande casuali prese da entrambe le materie, con 20 minuti di tempo.
+
+Dopo aver scelto Reti o Internet puoi usare:
 
 - **Tutte le 100 domande**: ripasso completo, senza timer. Prima di iniziare scegli quando vedere le correzioni.
 - **10 domande casuali**: simulazione d'esame con un timer di 20 minuti. Le correzioni vengono mostrate al termine; allo scadere del tempo la prova si conclude automaticamente.
@@ -54,13 +60,14 @@ L'icona del quiz viene mostrata nella scheda del browser e, quando il sito viene
 ## Struttura del progetto
 
 ```text
-quiz-reti/
+quiz-ble/
 ├── assets/
 │   └── icons/       # Icone del sito e dell'app
 ├── css/
 │   └── style.css    # Stili
 ├── data/
-│   └── domande.json # Domande del quiz
+│   ├── domande.json          # Domande di Reti
+│   └── domande-internet.json # Domande di Fondamenti di Internet
 ├── js/
 │   └── app.js       # Logica del quiz
 ├── index.html

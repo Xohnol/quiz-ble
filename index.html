@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f7fb">
-    <meta name="description" content="Quiz universitario di Reti: ripasso e simulazione d'esame.">
+    <meta name="description" content="Quiz universitario di Reti e Fondamenti di Internet: ripasso e simulazione d'esame.">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
     <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <meta name="apple-mobile-web-app-title" content="Domande Reti">
-    <title>Domande Reti — Quiz</title>
+    <meta name="apple-mobile-web-app-title" content="Quiz BLE">
+    <title>Quiz BLE</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/app.js" defer></script>
   </head>
@@ -21,15 +21,15 @@
           <button class="button button-quiet header-home" id="home-button" type="button" hidden>
             <span aria-hidden="true">←</span> Scelta test
           </button>
-          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
-            <span id="theme-icon" aria-hidden="true">☾</span>
-            <span id="theme-label">Modalità notte</span>
-          </button>
+          <label class="switch" id="theme-toggle" title="Modalità notte">
+            <input type="checkbox" id="theme-input" aria-label="Attiva modalità notte">
+            <span class="slider"></span>
+          </label>
         </div>
       </header>
 
       <section class="intro" aria-labelledby="page-title">
-        <h1 id="page-title">Domande <span>Reti</span></h1>
+        <h1 id="page-title">Reti e <span>Fondamenti di Internet</span></h1>
       </section>
 
       <div id="loading-state" class="message-state">
@@ -43,6 +43,31 @@
         <p id="error-message">Controlla che il file data/domande.json sia disponibile.</p>
         <button class="button button-secondary" id="retry-button" type="button">Riprova</button>
       </div>
+
+      <section class="mode-selector subject-selector" id="subject-selector" aria-labelledby="subject-title" hidden>
+        <div class="mode-heading">
+          <p class="eyebrow">SCEGLI LA TIPOLOGIA</p>
+          <h2 id="subject-title">Su cosa vuoi esercitarti?</h2>
+        </div>
+        <div class="mode-grid subject-grid">
+          <button class="mode-card" id="reti-subject-button" type="button">
+            <span class="mode-card-kicker">ESONERO 1</span>
+            <strong>Reti</strong>
+            <span class="mode-card-description">Domande parte Reti.</span>
+          </button>
+          <button class="mode-card" id="internet-subject-button" type="button">
+            <span class="mode-card-kicker">ESONERO 2</span>
+            <strong>Fondamenti di Internet</strong>
+            <span class="mode-card-description">Domande parte Internet.</span>
+          </button>
+          <button class="mode-card final-exam-card" id="final-exam-button" type="button">
+            <span class="mode-card-kicker">ESAME FINALE</span>
+            <strong>10 domande miste</strong>
+            <span class="mode-card-description">Domande casuali da Reti e Internet: 15–20 minuti.</span>
+          </button>
+        </div>
+        <p class="mode-note">Puoi cambiare materia in qualsiasi momento dalla scelta test.</p>
+      </section>
 
       <section class="mode-selector" id="mode-selector" aria-labelledby="mode-title" hidden>
         <div class="mode-heading">
@@ -59,6 +84,11 @@
             <span class="mode-card-kicker">SIMULAZIONE D'ESAME</span>
             <strong>10 domande casuali</strong>
             <span class="mode-card-description">Prova a tempo: 20 minuti, come all'esame.</span>
+          </button>
+        </div>
+        <div class="mode-back-footer">
+          <button class="button button-quiet" id="mode-back-button" type="button">
+            <span aria-hidden="true">←</span> Cambia materia
           </button>
         </div>
         <p class="mode-note">Le risposte incerte sono segnalate durante il test. Il punteggio segue il criterio del compito: +2, −1, 0.</p>
@@ -161,9 +191,9 @@
               <span> punti</span>
             </div>
             <div class="result-stats">
-              <span><strong id="final-correct">0</strong> corrette</span>
-              <span><strong id="final-incorrect">0</strong> errate</span>
-              <span><strong id="final-skipped">0</strong> in bianco</span>
+              <span class="result-stat result-stat-correct"><strong id="final-correct">0</strong> corrette</span>
+              <span class="result-stat result-stat-incorrect"><strong id="final-incorrect">0</strong> errate</span>
+              <span class="result-stat result-stat-skipped"><strong id="final-skipped">0</strong> in bianco</span>
             </div>
           </div>
           <section class="review-section" aria-labelledby="review-title">
