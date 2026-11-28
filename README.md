@@ -46,3 +46,30 @@ Il punteggio segue questo criterio:
 ## Cambiare aspetto
 
 In alto trovi il pulsante per passare dalla modalità chiara alla modalità notte e viceversa.
+
+## Icona del browser e installazione
+
+L'icona del quiz viene mostrata nella scheda del browser e, quando il sito viene aggiunto alla schermata Home, come icona dell'app. L'installazione richiede che il sito sia pubblicato su HTTPS (oppure aperto in locale).
+
+## Struttura del progetto
+
+```text
+quiz-reti/
+├── assets/
+│   └── icons/       # Icone del sito e dell'app
+├── css/
+│   └── style.css    # Stili
+├── data/
+│   └── domande.json # Domande del quiz
+├── js/
+│   └── app.js       # Logica del quiz
+├── index.html
+├── manifest.webmanifest
+└── README.md
+```
+
+`index.html` e il manifest restano nella cartella principale; i percorsi relativi permettono di pubblicare il progetto anche sotto un indirizzo GitHub Pages.
+
+## Pubblicazione su GitHub Pages
+
+Carica i file nel repository e, in **Settings → Pages**, scegli **Deploy from a branch**, il branch `main` e la cartella `/(root)`. Dopo la pubblicazione, apri l'indirizzo indicato da GitHub Pages.
