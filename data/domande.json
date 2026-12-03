@@ -704,7 +704,7 @@
   {
     "id": 52,
     "tipo": "singola",
-    "domanda": "Una multiplazione statica opera su un canale suddiviso in Intervalli Temporali (IT) e organizzato in trame. La trama ha la durata di 50 ?s. Ciascun IT contiene 20 bit. Se si opera una sotto-multiplazione con l’assegnazione di 1 IT a cadenza di multitrama, qual’è il numero di trame-base di cui è composta la multitrama necessaria per servire una sorgente continua che emette al ritmo binario di 100 kbit/s?",
+    "domanda": "Una multiplazione statica opera su un canale suddiviso in Intervalli Temporali (IT) e organizzato in trame. La trama ha la durata di 50 µs. Ciascun IT contiene 20 bit. Se si opera una sotto-multiplazione con l’assegnazione di 1 IT a cadenza di multitrama, qual’è il numero di trame-base di cui è composta la multitrama necessaria per servire una sorgente continua che emette al ritmo binario di 100 kbit/s?",
     "opzioni": [
       "a) 5",
       "b) 3",
@@ -855,7 +855,7 @@
   {
     "id": 63,
     "tipo": "singola",
-    "domanda": "Una multiplazione statica opera su un canale suddiviso in Intervalli Temporali (IT) e organizzato in trame. La trama ha la durata di 0.5 ?s. Ciascun IT contiene 10 bit. Qual’è il numero minimo di IT che debbono essere assegnati per servire con sovramultiplazione e senza perdita una sorgente continua che emette al ritmo binario di 35 Mbit/s?",
+    "domanda": "Una multiplazione statica opera su un canale suddiviso in Intervalli Temporali (IT) e organizzato in trame. La trama ha la durata di 0.5 µs. Ciascun IT contiene 10 bit. Qual’è il numero minimo di IT che debbono essere assegnati per servire con sovramultiplazione e senza perdita una sorgente continua che emette al ritmo binario di 35 Mbit/s?",
     "opzioni": [
       "a) 2",
       "b) 4",
