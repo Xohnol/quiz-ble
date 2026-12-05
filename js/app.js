@@ -53,10 +53,8 @@
   };
 
   const uncertainAnswers = new Map([
-    ["reti:6", [0, 1]],
     ["reti:25", [1, 2]],
     ["reti:72", [1, 2]],
-    ["reti:90", [1, 2]],
     ["reti:92", [0, 2]]
   ]);
   const simulationQuestionCount = 10;
