@@ -76,7 +76,3 @@ quiz-ble/
 ```
 
 `index.html` e il manifest restano nella cartella principale; i percorsi relativi permettono di pubblicare il progetto anche sotto un indirizzo GitHub Pages.
-
-## Pubblicazione su GitHub Pages
-
-Carica i file nel repository e, in **Settings → Pages**, scegli **Deploy from a branch**, il branch `main` e la cartella `/(root)`. Dopo la pubblicazione, apri l'indirizzo indicato da GitHub Pages.
