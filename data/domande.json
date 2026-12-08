@@ -36,9 +36,9 @@
       "c) un campo che identifichi, nella (N)-PCI, la (N+1)-connessione di appartenenza"
     ],
     "corrette": [
-      2
+      1
     ],
-    "spiegazione": "La PCI dello strato inferiore deve identificare quale connessione superiore trasporta ciascuna unità."
+    "spiegazione": "Nella (N+1)-PCI deve essere presente un campo che identifichi la (N+1)-connessione di appartenenza durante la multiplazione."
   },
   {
     "id": 4,
