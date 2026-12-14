@@ -987,7 +987,7 @@
       "c) 3"
     ],
     "corrette": [
-      1
+      2
     ],
     "spiegazione": "Un IT fornisce 15 bit ogni 50 ns, cioe' 300 Mbit/s; ogni due trame offre 150 Mbit/s, mentre ogni tre non basta."
   },
