@@ -78,9 +78,9 @@
       "c) non può essere sempre supportato da una rete a commutazione di circuito"
     ],
     "corrette": [
-      0
+      1
     ],
-    "spiegazione": "La pre-assegnazione individuale dedica risorse e riduce la variabilità introdotta dalle contese durante il trasferimento."
+    "spiegazione": "Una rete a pacchetto non è temporalmente trasparente perché introduce ritardi variabili (jitter). Per consegnare i pacchetti con un ritardo complessivo costante, il ricevitore usa un play-out buffer che trattiene i pacchetti arrivati prima aggiungendo un ritardo di equalizzazione, il quale nel caso peggiore deve compensare fino al massimo ritardo subito attraversando la rete."
   },
   {
     "id": 7,
@@ -340,9 +340,9 @@
       "c) migliora la probabilità di poter accedere alla risorse trasmissive rispetto ad una strategia a domanda"
     ],
     "corrette": [
-      2
+      1
     ],
-    "spiegazione": "La riserva collettiva aumenta la probabilità di trovare risorse disponibili rispetto alla richiesta senza pre-assegnazione."
+    "spiegazione": "La pre-assegnazione collettiva (tipica delle reti a circuito virtuale) prevede una fase iniziale di instaurazione con controllo di accesso: la rete verifica la disponibilità delle risorse e accetta la chiamata solo se può soddisfarla, limitando così il numero massimo di chiamate attive rispetto a una strategia a domanda (che non rifiuta mai le richieste). Non migliora invece le prestazioni di trasferimento rispetto alla pre-assegnazione individuale, che garantisce banda di picco e trasparenza temporale più elevate."
   },
   {
     "id": 26,
@@ -463,9 +463,9 @@
       "c) non richiede necessariamente una pre-assegnazione di risorse ma può operare anche con assegnazione a domanda"
     ],
     "corrette": [
-      2
+      1
     ],
-    "spiegazione": "Una connessione di strato non impone una strategia di allocazione: le risorse possono essere assegnate a domanda."
+    "spiegazione": "In un'architettura stratificata, ogni strato (N) scambia informazioni sfruttando il servizio offerto dallo strato inferiore. Se tutti gli strati operano in modalità con connessione, l'instaurazione di una connessione allo strato N richiede necessariamente che siano già state instaurate le connessioni in tutti gli strati inferiori su cui si appoggia."
   },
   {
     "id": 35,
@@ -987,7 +987,7 @@
       "c) 3"
     ],
     "corrette": [
-      1
+      2
     ],
     "spiegazione": "Un IT fornisce 15 bit ogni 50 ns, cioe' 300 Mbit/s; ogni due trame offre 150 Mbit/s, mentre ogni tre non basta."
   },
@@ -1239,9 +1239,9 @@
       "c) non può in alcun modo garantire un pre-determinato livello di prestazioni nel trasferimento delle informazioni"
     ],
     "corrette": [
-      1
+      2
     ],
-    "spiegazione": "Il datagramma è stateless, ma può condividere risorse con assegnazione a domanda o tramite pre-assegnazione."
+    "spiegazione": "Il modo di trasferimento a pacchetto senza connessione (datagramma) opera in modalità stateless — cioè i nodi intermedi non mantengono informazioni di stato sulle comunicazioni — e non prevede una fase di instaurazione, quindi non può usare la pre-assegnazione collettiva ma solo l'assegnazione a domanda."
   },
   {
     "id": 91,
@@ -1267,9 +1267,9 @@
       "c) di qualunque tipo."
     ],
     "corrette": [
-      2
+      0
     ],
-    "spiegazione": "La strategia di assegnazione è indipendente dal fatto che il trasferimento sia senza connessione."
+    "spiegazione": "Nel modo a pacchetto senza connessione non esistono le fasi di instaurazione e abbattimento; ogni pacchetto viene trattato e instradato singolarmente dai nodi senza alcuna prenotazione preventiva delle risorse, rendendo quindi utilizzabile soltanto il criterio di assegnazione a domanda."
   },
   {
     "id": 93,
