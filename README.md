@@ -8,12 +8,15 @@ All'apertura scegli prima la materia:
 
 - **Reti**
 - **Fondamenti di Internet**
-- **Esame finale**: 10 domande casuali prese da entrambe le materie, con 20 minuti di tempo.
+- **Esame finale**: 20 domande casuali, 10 per ciascuna materia, con 30 minuti di tempo. Le domande vengono mescolate insieme prima di iniziare.
 
 Dopo aver scelto Reti o Internet puoi usare:
 
 - **Tutte le 100 domande**: ripasso completo, senza timer. Prima di iniziare scegli quando vedere le correzioni.
-- **10 domande casuali**: simulazione d'esame con un timer di 20 minuti. Le correzioni vengono mostrate al termine; allo scadere del tempo la prova si conclude automaticamente.
+- **Reti**: 10 domande casuali con un timer di 15 minuti.
+- **Fondamenti di Internet**: 15 domande casuali con un timer di 20 minuti.
+
+Le domande di ciascuna simulazione vengono mescolate casualmente, senza ripetizioni nella stessa prova. Le correzioni vengono mostrate al termine; allo scadere del tempo la prova si conclude automaticamente.
 
 ## Scegliere quando vedere le correzioni
 

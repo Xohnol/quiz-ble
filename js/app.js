@@ -20,6 +20,8 @@
     fullMode: document.getElementById("full-mode-button"),
     fullQuestionCount: document.getElementById("full-question-count"),
     simulationMode: document.getElementById("simulation-mode-button"),
+    simulationQuestionCount: document.getElementById("simulation-question-count"),
+    simulationDuration: document.getElementById("simulation-duration"),
     quizLayout: document.getElementById("quiz-layout"),
     resultsLayout: document.getElementById("results-layout"),
     modeLabel: document.getElementById("mode-label"),
@@ -57,8 +59,11 @@
     ["reti:72", [1, 2]],
     ["reti:92", [0, 2]]
   ]);
-  const simulationQuestionCount = 10;
-  const simulationDurationSeconds = 20 * 60;
+  const simulationSettings = {
+    reti: { questionCount: 10, durationSeconds: 15 * 60 },
+    internet: { questionCount: 15, durationSeconds: 20 * 60 },
+    final: { questionCount: 20, questionsPerSubject: 10, durationSeconds: 30 * 60 }
+  };
   let questions = [];
   let networkQuestions = [];
   let internetQuestions = [];
@@ -70,7 +75,7 @@
   let currentIndex = 0;
   let currentMode = null;
   let correctionMode = "end";
-  let remainingSeconds = simulationDurationSeconds;
+  let remainingSeconds = 0;
   let timerInterval = null;
   let completed = false;
 
@@ -140,6 +145,10 @@
     return shuffled;
   }
 
+  function sampleQuestions(source, count) {
+    return shuffledQuestions(source).slice(0, Math.min(count, source.length));
+  }
+
   function startQuiz(mode, selectedCorrectionMode) {
     stopTimer();
     currentMode = mode;
@@ -149,9 +158,16 @@
       : selectedSubject === "internet"
         ? internetQuestions
         : networkQuestions;
-    activeQuestions = mode === "simulation"
-      ? shuffledQuestions(sourceQuestions).slice(0, Math.min(simulationQuestionCount, sourceQuestions.length))
-      : sourceQuestions.slice();
+    const selectedSimulationSettings = simulationSettings[selectedSubject];
+    if (mode === "simulation" && selectedSubject === "final") {
+      const networkSample = sampleQuestions(networkQuestions, selectedSimulationSettings.questionsPerSubject);
+      const internetSample = sampleQuestions(internetQuestions, selectedSimulationSettings.questionsPerSubject);
+      activeQuestions = shuffledQuestions(networkSample.concat(internetSample));
+    } else {
+      activeQuestions = mode === "simulation"
+        ? sampleQuestions(sourceQuestions, selectedSimulationSettings.questionCount)
+        : sourceQuestions.slice();
+    }
     answers = activeQuestions.map(() => null);
     visited = activeQuestions.map(() => false);
     verified = activeQuestions.map(() => false);
@@ -171,12 +187,12 @@
     renderQuestion();
 
     if (mode === "simulation") {
-      startTimer();
+      startTimer(selectedSimulationSettings.durationSeconds);
     }
   }
 
-  function startTimer() {
-    remainingSeconds = simulationDurationSeconds;
+  function startTimer(durationSeconds) {
+    remainingSeconds = durationSeconds;
     updateTimer();
     timerInterval = window.setInterval(() => {
       remainingSeconds = Math.max(remainingSeconds - 1, 0);
@@ -467,10 +483,13 @@
   });
   function openTestModes(subject) {
     selectedSubject = subject;
+    const simulation = simulationSettings[subject];
     questions = subject === "internet"
       ? internetQuestions
       : networkQuestions;
     elements.fullQuestionCount.textContent = String(questions.length);
+    elements.simulationQuestionCount.textContent = `${simulation.questionCount} domande casuali`;
+    elements.simulationDuration.textContent = `${Math.floor(simulation.durationSeconds / 60)} minuti, come all'esame.`;
     document.querySelector("#full-settings-title").textContent =
       subject === "internet" ? "Ripasso di Fondamenti di Internet" : "Ripasso di Reti";
     document.querySelector("#full-settings .settings-intro").textContent =
